@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кассовые сборы: Узбекистан vs Казахстан vs Россия</title>
+<style>
+  :root{
+    --bg:#0d0f14; --card:#151922; --line:#262c38; --text:#e9ecf2; --muted:#9aa3b2; --dim:#6b7383;
+    --uz:#2fb5a8; --kz:#e3b23c; --ru:#8c7cf0; --warn:#f08c5a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+  h2{font-size:22px;margin:56px 0 6px;letter-spacing:-.01em}
+  h2 .n{color:var(--dim);font-weight:500;margin-right:10px}
+  h3{font-size:16px;margin:0 0 8px}
+  p{margin:0 0 12px}
+  .lead{color:var(--muted);max-width:820px}
+  .sub{color:var(--muted);margin-bottom:18px;max-width:860px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;color:var(--muted);font-size:13px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:820px){.g3,.g2{grid-template-columns:1fr} h1{font-size:27px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .kpi .lbl{color:var(--muted);font-size:13px}
+  .kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+  .kpi .note{color:var(--dim);font-size:12.5px}
+  .flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:6px;color:#0d0f14;margin-right:6px}
+  .f-uz{background:var(--uz)} .f-kz{background:var(--kz)} .f-ru{background:var(--ru)}
+  .take{list-style:none;padding:0;margin:22px 0 0}
+  .take li{padding:12px 0 12px 30px;border-top:1px solid var(--line);position:relative}
+  .take li:before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--kz)}
+  .take b{color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td small{color:var(--dim);display:block;font-size:12px;margin-top:2px}
+  .tbl{overflow-x:auto}
+  .na{color:var(--dim);font-style:italic}
+  .tag{font-size:11px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .tag.grey{border-color:#5a3d6e;color:#c9b6f5}
+  .tag.wait{border-color:#6b4a2a;color:#f3c08f}
+  .chart{width:100%;overflow-x:auto}
+  .chart svg{display:block;width:100%;height:auto;min-width:560px}
+  .warn{border-left:3px solid var(--warn);background:#1b1612}
+  .muted{color:var(--muted)} .dim{color:var(--dim)}
+  .src{font-size:13px;color:var(--muted)} .src li{margin:4px 0} .src a{color:#8fb7ff;word-break:break-all}
+  a{color:#8fb7ff}
+  .tip{position:fixed;pointer-events:none;background:#0a0c10;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;opacity:0;transition:opacity .12s}
+  footer{margin-top:60px;color:var(--dim);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="dim" style="margin-bottom:8px">Аналитика кинопроката · данные на 7 декабря 2026</p>
+<h1>Сколько заработали премьеры в Узбекистане, Казахстане и России</h1>
+<p class="lead">«Одиссея» (Нолан), «Человек-паук: Новый день», «Дюна» и «Аватар»: сборы трёх рынков рядом. Главный вопрос: насколько узбекский зритель платёжеспособен по сравнению с соседями.</p>
+<div class="legend"><span><i style="background:var(--uz)"></i>Узбекистан</span><span><i style="background:var(--kz)"></i>Казахстан</span><span><i style="background:var(--ru)"></i>Россия (серый прокат)</span></div>
+
+<ul class="take">
+  <li><b>На один и тот же фильм Казахстан собирает в 5–8 раз больше денег, чем Узбекистан</b>, хотя людей в нём вдвое меньше. «Человек-паук»: ≈ $7,5 млн в Казахстане против $1,36 млн в Узбекистане.</li>
+  <li><b>В пересчёте на жителя разрыв в 10–15 раз</b>: Казахстан ≈ $0,36 с человека, Россия ≈ $0,17, Узбекистан ≈ $0,03.</li>
+  <li><b>Дело не столько в бедности, сколько в инфраструктуре.</b> Билет в Узбекистане не дешевле (~60 000 сум ≈ $5) и стоит <b>0,8 % средней зарплаты</b> — дороже, чем в Казахстане (0,5 %) и России (0,45 %). Но 83 % кассы делают 8 кинотеатров Ташкента: за пределами столицы кино почти нет.</li>
+  <li><b>Рынок Узбекистана быстро растёт</b>: в 2026 году касса +37 %, посещаемость +51 %. Старт «Аватара 3» в долларах был примерно вдвое сильнее старта «Аватара 2».</li>
+  <li><b>Россия</b> — самый большой рынок в абсолютных деньгах (≈ $25 млн на «Пауке»), но это <b>серый прокат</b>: студии фильмы официально не выпускали, цифры — оценки отрасли.</li>
+  <li><b>«Дюна: Часть третья» ещё не вышла</b>: премьера в Узбекистане и Казахстане — 17 декабря 2026, в России даты нет.</li>
+</ul>
+
+<!-- ============ 1 ============ -->
+<h2><span class="n">01</span>Главный ориентир — «Человек-паук: Новый день»</h2>
+<p class="sub">Самый кассовый фильм 2026 года во всех трёх странах и единственный, по которому есть свежие итоги везде. Поэтому сравнивать рынки удобнее всего по нему.</p>
+<div class="grid g3">
+  <div class="card kpi"><div class="lbl"><span class="flag f-uz">UZ</span>Узбекистан</div><div class="val">$1,36 млн</div><div class="note">15,999 млрд сум · на 1 окт 2026<br>≈ $0,034 на жителя</div></div>
+  <div class="card kpi"><div class="lbl"><span class="flag f-kz">KZ</span>Казахстан</div><div class="val">≈ $7,5 млн</div><div class="note">3,468 млрд ₸ · на 13 сен 2026<br>≈ $0,36 на жителя</div></div>
+  <div class="card kpi"><div class="lbl"><span class="flag f-ru">RU</span>Россия</div><div class="val">≈ $25,5 млн</div><div class="note">2,143 млрд ₽ · на 20 сен 2026 · оценка<br>≈ $0,17 на жителя</div></div>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2><span class="n">02</span>Сборы по фильмам, в долларах</h2>
+<p class="sub">Последние опубликованные итоги, пересчитанные в доллары. Чтобы сравнивать доллары с долларами, валюты переведены по среднему курсу периода проката.</p>
+<div class="card chart" id="ch-gross"></div>
+
+<div class="card tbl" style="margin-top:14px">
+<table>
+  <thead><tr><th>Фильм</th><th>Страна</th><th class="num">В местной валюте</th><th class="num">≈ USD</th><th>На дату</th><th>Статус</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><b>Человек-паук: Новый день</b><small>старт 6 авг 2026 (ЦА), 20 авг (РФ)</small></td>
+      <td><span class="flag f-uz">UZ</span></td><td class="num">15 999 млн сум</td><td class="num">$1,36 млн</td><td>1 окт 2026</td><td><span class="tag">№1 года в UZ</span></td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td class="num">3 468 млн ₸</td><td class="num">$7,5 млн</td><td>13 сен 2026</td><td><span class="tag">рекорд KZ</span></td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td><td class="num">2 143 млн ₽</td><td class="num">$25,5 млн</td><td>20 сен 2026</td><td><span class="tag grey">серый прокат</span></td></tr>
+
+    <tr><td rowspan="3"><b>Одиссея</b> (Нолан)<small>старт 23 июл 2026 (ЦА), 30 июл (РФ)</small></td>
+      <td><span class="flag f-uz">UZ</span></td><td class="num">9 666 млн сум</td><td class="num">$0,82 млн</td><td>1 окт 2026</td><td><span class="tag">№4 года в UZ</span></td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td class="num">2 929 млн ₸</td><td class="num">$6,2 млн</td><td>13 сен 2026</td><td></td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td><td class="num">716 млн ₽<small>1,25 млн зрителей</small></td><td class="num">$8,9 млн</td><td>16 авг 2026<small>промежуточно</small></td><td><span class="tag grey">серый прокат</span></td></tr>
+
+    <tr><td rowspan="3"><b>Аватар: Пламя и пепел</b><small>старт 18 дек 2025 (ЦА), 15 янв 2026 (РФ)</small></td>
+      <td><span class="flag f-uz">UZ</span></td><td class="num">&gt; 11 561 млн сум<small>только сборы 2026 года</small></td><td class="num">&gt; $0,98 млн</td><td>1 окт 2026</td><td><span class="tag">декабрь 2025 не учтён</span></td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td class="num">&gt; 3 000 млн ₸</td><td class="num">≈ $6 млн</td><td>июль 2026</td><td></td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td><td class="num">&gt; 1 000 млн ₽<small>за первые 2 недели</small></td><td class="num">&gt; $12,8 млн</td><td>4 фев 2026</td><td><span class="tag grey">серый прокат</span></td></tr>
+
+    <tr><td rowspan="3"><b>Дюна: Часть третья</b><small>мировая премьера 18 дек 2026</small></td>
+      <td><span class="flag f-uz">UZ</span></td><td class="na" colspan="3">ещё не вышла — премьера 17 декабря 2026, продажи открыты</td><td><span class="tag wait">ожидается</span></td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td class="na" colspan="3">ещё не вышла — премьера 17 декабря 2026</td><td><span class="tag wait">ожидается</span></td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td><td class="na" colspan="3">официальной даты нет: серые сеансы на 24 дек сняли с афиш; кинотеатры говорят о весне 2027</td><td><span class="tag wait">неясно</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2><span class="n">03</span>Платёжеспособность: деньги на одного жителя</h2>
+<p class="sub">Абсолютные суммы зависят от размера страны, поэтому сборы делим на население. Это главный показатель «сколько рынок реально платит за кино».</p>
+<div class="card chart" id="ch-percap"></div>
+
+<div class="grid g2" style="margin-top:14px">
+  <div class="card tbl">
+    <h3>Экономика зрителя</h3>
+    <table>
+      <thead><tr><th></th><th class="num"><span class="flag f-uz">UZ</span></th><th class="num"><span class="flag f-kz">KZ</span></th><th class="num"><span class="flag f-ru">RU</span></th></tr></thead>
+      <tbody>
+        <tr><td>Население, млн</td><td class="num">39,5</td><td class="num">≈ 20,5</td><td class="num">≈ 146</td></tr>
+        <tr><td>Средняя зарплата, мес.</td><td class="num">7,27 млн сум<small>≈ $615</small></td><td class="num">486 тыс ₸<small>≈ $1 050</small></td><td class="num">108,6 тыс ₽<small>≈ $1 320</small></td></tr>
+        <tr><td>Средний билет</td><td class="num">60 000 сум<small>≈ $5,1</small></td><td class="num">2 600 ₸<small>≈ $5,6</small></td><td class="num">485 ₽<small>≈ $6,0</small></td></tr>
+        <tr><td><b>Билет в % от зарплаты</b></td><td class="num"><b>0,83 %</b></td><td class="num">0,53 %</td><td class="num">0,45 %</td></tr>
+        <tr><td>Билетов на зарплату</td><td class="num">≈ 121</td><td class="num">≈ 187</td><td class="num">≈ 224</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Что это значит</h3>
+    <p><b>Билет в Узбекистане по цене почти «казахстанский»</b> ($5 против $5,6), но зарплата в 1,7 раза ниже. Для узбекского зрителя кино относительно самое дорогое из трёх стран.</p>
+    <p><b>Основное ограничение — физический доступ к кино.</b> По данным Afisha.uz, 8 ташкентских кинотеатров в ТРЦ и парках дают 83 % всех сборов страны, а на новогодних праздниках на Ташкент пришлось &gt;90 %. Фактически рынок Узбекистана — это рынок одного города.</p>
+    <p><b>Потенциал большой.</b> За 9 месяцев 2026 года касса выросла на 37 %, посещаемость на 51 %. Если довести кассу на жителя хотя бы до российского уровня (~$0,17), «Паук» собрал бы в Узбекистане ≈ $6,9 млн, впятеро больше нынешнего.</p>
+  </div>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2><span class="n">04</span>Старты: первый день и первый уикенд</h2>
+<p class="sub">Старт показывает, сколько зрителей готовы платить сразу. По нему лучше видна сила рынка, чем по итогу, который зависит от длины проката.</p>
+<div class="card tbl">
+<table>
+  <thead><tr><th>Фильм</th><th>Страна</th><th>Период</th><th class="num">Сборы</th><th class="num">Зрители</th><th class="num">Средний билет</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="4"><b>Человек-паук: Новый день</b></td><td><span class="flag f-uz">UZ</span></td><td>1-й день, 6 авг</td><td class="num">1 071 млн сум<small>$90 202 · рекорд UZ</small></td><td class="num">15 838</td><td class="num">67 600 сум</td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td>1-й день, 6 авг</td><td class="num">375 млн ₸<small>≈ $0,8 млн · рекорд KZ</small></td><td class="num">160 136</td><td class="num">2 340 ₸</td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td>1-й уикенд</td><td class="num">1 370 млн ₸<small>$2,94 млн · 1 млрд ₸ за 3 дня (рекорд)</small></td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td><td>1-й уикенд, 20–23 авг</td><td class="num">≈ 900–1 000 млн ₽<small>≈ $11–12 млн · лучший летний уикенд в РФ</small></td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td rowspan="3"><b>Одиссея</b></td><td><span class="flag f-kz">KZ</span></td><td>первые 4 дня, 23–26 июл</td><td class="num">656 млн ₸<small>≈ $1,3 млн</small></td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td><td>1-й уикенд, 30 июл – 2 авг</td><td class="num">147 млн ₽<small>ТАСС; оценка БК Медиа до 270–300 млн</small></td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td><span class="flag f-uz">UZ</span></td><td>старт</td><td class="na" colspan="3">отдельно не публиковался</td></tr>
+    <tr><td rowspan="2"><b>Аватар: Пламя и пепел</b></td><td><span class="flag f-uz">UZ</span></td><td>1-й уикенд, дек 2025</td><td class="num">2 495 млн сум<small>≈ $207 тыс</small></td><td class="num">27 440</td><td class="num">90 900 сум</td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td><td>путь до 1 млрд ₸</td><td class="num">≈ 7 дней<small>у «Паука» — 3 дня, у «Аватара 2» — 6</small></td><td class="num">—</td><td class="num">—</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="dim" style="font-size:13px;margin-top:8px">Доли региона (Ascar Cinema, 1-й уикенд «Паука»: Казахстан, Узбекистан, Кыргызстан, Таджикистан, Армения): Казахстан 77,8 %, Узбекистан 10 %. В Узбекистане 11,5 % сборов первого дня дали сеансы с узбекским дубляжом.</p>
+
+<!-- ============ 5 ============ -->
+<h2><span class="n">05</span>Разница «Аватаров»: Путь воды (2022) vs Пламя и пепел (2025)</h2>
+<p class="sub">Как изменился каждый рынок за три года на одной и той же франшизе.</p>
+<div class="card chart" id="ch-avatar"></div>
+<div class="card tbl" style="margin-top:14px">
+<table>
+  <thead><tr><th>Страна</th><th>Аватар: Путь воды (дек 2022)</th><th>Аватар: Пламя и пепел (дек 2025)</th><th>Разница</th></tr></thead>
+  <tbody>
+    <tr><td><span class="flag f-uz">UZ</span></td>
+      <td>1-й уикенд: &gt; $100 тыс<small>по данным дистрибьютора Meloman; итог не публиковался</small></td>
+      <td>1-й уикенд: ≈ $207 тыс (2,5 млрд сум, 27 440 зрит.)<small>к 14 янв: 10,19 млрд сум, 123 613 зрит.; за 2026 год: 11,56 млрд сум</small></td>
+      <td><b style="color:var(--uz)">старт ×2 в долларах</b><small>рынок вырос</small></td></tr>
+    <tr><td><span class="flag f-kz">KZ</span></td>
+      <td>&gt; 3 млрд ₸, 1,5 млн+ зрителей<small>≈ $6,5 млн; 1 млрд ₸ за 6 дней; был рекордом KZ</small></td>
+      <td>&gt; 3 млрд ₸<small>≈ $6 млн; 1 млрд ₸ примерно за неделю</small></td>
+      <td><b>≈ на одном уровне</b><small>в тенге поровну; с учётом подорожавшего билета зрителей меньше</small></td></tr>
+    <tr><td><span class="flag f-ru">RU</span></td>
+      <td>≥ 2,4 млрд ₽<small>≈ $34 млн; серый прокат, оценка</small></td>
+      <td>&gt; 1 млрд ₽ за первые 2 недели<small>≈ $12,8 млн+; вышел на месяц позже мира</small></td>
+      <td><b style="color:var(--warn)">заметно слабее</b><small>серый старт через месяц после мира; итог не опубликован</small></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="dim" style="font-size:13px;margin-top:8px">Вывод: только в Узбекистане третий «Аватар» стартовал сильнее второго. Казахстан стоит на месте, в России третий фильм по опубликованным цифрам заметно слабее второго (вышел серым прокатом и на месяц позже мира). В Казахстане «Паук» 2026 года (3,47 млрд ₸) уже на уровне обоих «Аватаров» (по каждому опубликовано только «более 3 млрд ₸»).</p>
+
+<!-- ============ 6 ============ -->
+<h2><span class="n">06</span>«Дюна»</h2>
+<div class="grid g2">
+  <div class="card">
+    <h3>Дюна: Часть третья — премьера через 10 дней</h3>
+    <p>Узбекистан и Казахстан: <b>17 декабря 2026</b>, на день раньше мировой премьеры. В Узбекистане продажи открыты (Afisha.uz, 3 дек). Перед премьерой в Казахстане повторно показали первые две части.</p>
+    <p>Россия: <b>официальной даты нет</b>. Серые сеансы на 24 декабря появлялись и пропали из афиш. Глава Ассоциации владельцев кинотеатров Алексей Воронков говорит, что раньше весны 2027 года фильм ждать не стоит.</p>
+    <p class="muted">Сборы появятся после 17 декабря, тогда отчёт можно дополнить.</p>
+  </div>
+  <div class="card">
+    <h3>Дюна: Часть вторая (2024) — что известно</h3>
+    <p><span class="flag f-ru">RU</span> ≈ 306,5 млн ₽ на 24 марта 2024 (≈ $3,3 млн), серый прокат, оценка Kinometro. За первую неделю, по данным ЕАИС, &gt; 110 млн ₽.</p>
+    <p><span class="flag f-kz">KZ</span> <span class="flag f-uz">UZ</span> <span class="na">Сборы по странам не публиковались.</span> Вместе с остальными странами СНГ и Россией к 7 апреля 2024 вышло ≈ 639 млн ₽.</p>
+  </div>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2><span class="n">07</span>Как читать цифры по России</h2>
+<div class="card warn">
+  <p>С 2022 года Disney, Sony, Universal и Warner Bros. не выпускают фильмы в России. Все российские суммы в отчёте — это <b>серый прокат</b>. Билет формально продаётся на российскую короткометражку, а перед ней показывают голливудский фильм («предсеансовое обслуживание»).</p>
+  <p>Поэтому: (1) цифры — <b>оценки</b> Бюллетеня кинопрокатчика / Kinometro: вся касса ЕАИС минус официальные релизы, часть сеансов в «арендованных залах» не учитывается; (2) деньги получают кинотеатры, а не студии; (3) часть зрителей смотрит пиратские копии, поэтому сравнение с Казахстаном и Узбекистаном занижает российский спрос.</p>
+</div>
+
+<!-- ============ 8 ============ -->
+<h2><span class="n">08</span>Методика и курсы</h2>
+<div class="card">
+  <p>Берутся <b>последние опубликованные</b> накопленные сборы. Фильмы могли ещё идти в прокате, поэтому итоговые суммы немного выше. Цифры в местной валюте — из источников; доллары посчитаны по среднему курсу периода проката:</p>
+  <ul class="muted" style="margin:0 0 10px;padding-left:20px">
+    <li>сум: USD даёт сам источник (Afisha.uz), ≈ 11 800 сум/$;</li>
+    <li>тенге: ≈ 465 ₸/$ для лета 2026 (июль 473,8 → август 461,6 по Нацбанку РК), ≈ 500 ₸/$ для «Аватара 3», ≈ 465 ₸/$ для «Аватара 2»;</li>
+    <li>рубль: ≈ 84 ₽/$ для «Паука», ≈ 80 ₽/$ для «Одиссеи», ≈ 78 ₽/$ для «Аватара 3», ≈ 70 ₽/$ для «Аватара 2», ≈ 92 ₽/$ для «Дюны 2».</li>
+  </ul>
+  <p>Население: Узбекистан — 39,5 млн (Нацкомстат на 1 окт 2026), Казахстан ≈ 20,5 млн и Россия ≈ 146 млн (округлённо). Зарплаты: Узбекистан — январь–сентябрь 2026, Казахстан — II квартал 2026, Россия — январь–август 2026. Средний билет: Узбекистан — Afisha.uz (январь 2026), Казахстан — октябрь 2026, Россия — ЕАИС, I полугодие 2026.</p>
+  <p class="dim">Значком «≈» помечены пересчёты и округления, их сделали мы. Остальное — цифры источников. Пропуски значат, что данные не публиковались, а не что сборы были нулевыми.</p>
+</div>
+
+<h2><span class="n">09</span>Источники</h2>
+<div class="card src">
+<ul>
+  <li><b>Узбекистан:</b>
+    <a href="https://www.afisha.uz/ru/cinema/2026/10/06/prokat">Afisha.uz — итоги проката 2026 на 1 октября</a> ·
+    <a href="https://www.afisha.uz/ru/cinema/2026/08/10/spider-man-brand-new-day">Afisha.uz — рекорд первого дня «Паука»</a> ·
+    <a href="https://www.spot.uz/ru/2026/08/11/spider-man/">Spot.uz</a> ·
+    <a href="https://upl.uz/culture/65671-news.html">Upl.uz</a> ·
+    <a href="https://www.afisha.uz/ru/cinema/2025/12/24/avatar">Afisha.uz — старт «Аватара 3»</a> ·
+    <a href="https://www.afisha.uz/ru/cinema/2026/01/23/movie">Afisha.uz — новогодний прокат 2026</a> ·
+    <a href="https://www.afisha.uz/ru/cinema/2026/12/03/dune-part-three">Afisha.uz — «Дюна 3»</a> ·
+    <a href="https://pluggedin.ru/open/raskryty-sbory-filyma-avatar-2:-puty-vody-v-kazahstane-i-sng-41431">Pluggedin — «Аватар 2» в СНГ</a> ·
+    <a href="https://uz.kursiv.media/2026-10-27/srednyaya-zarplata-v-uzbekistane/">Kursiv.uz — зарплата</a></li>
+  <li><b>Казахстан:</b>
+    <a href="https://forbes.kz/articles/novyy-etap-praym-ery-kazahstana-chto-zriteli-smotreli-v-kino-na-proshloy-nedele-68969c">Forbes.kz — прокат 10–13 сен</a> ·
+    <a href="https://forbes.kz/articles/odisseya-pokorila-kazahstan-chto-zriteli-smotreli-v-kino-na-proshloy-nedele-0b06d1">Forbes.kz — старт «Одиссеи»</a> ·
+    <a href="https://vlast.kz/novosti/70410-celovek-pauk-novyj-den-za-tri-dna-sobral-v-kazahstane-137-mlrd-tenge.html">Vlast.kz — «Паук» за 3 дня</a> ·
+    <a href="https://orda.kz/franshizy-i-majkl-dzhekson-samye-kassovye-filmy-kazahstanskogo-prokata-v-pervoj-polovine-2026-goda-417303/">Orda.kz — топ первого полугодия 2026</a> ·
+    <a href="https://newtimes.kz/obshchestvo/164105-kazahskij-dublyazh-avatara-ustanovil-rekord-v-71-mln-tenge">Newtimes.kz — «Аватар 2»</a> ·
+    <a href="https://tengrinews.kz/kazakhstan_news/avatar-put-vodyi-absolyutnyiy-rekordsmen-v-kazahstane-488195/">Tengrinews — «Аватар 2» рекордсмен</a> ·
+    <a href="https://village.com.kz/village/city/news-city/46639-dyuna-chast-tretya-vyydet-v-kazahstane-17-dekabrya">Village.kz — «Дюна 3»</a> ·
+    <a href="https://finratings.kz/news/17598-kazakhstantsy-stali-chashche-platit-za-odin-vid-razvlecheniia-nesmotria-na-rost-tsen/">Finratings — цена билета</a> ·
+    <a href="https://stat.gov.kz/ru/industries/labor%E2%80%93income/stat-wags/publications/514625/">Бюро нацстатистики — зарплата</a></li>
+  <li><b>Россия:</b>
+    <a href="https://www.kinometro.ru/release/card/id/56996">Kinometro — «Человек-паук: Новый день»</a> ·
+    <a href="https://www.kinometro.ru/release/card/id/56875">Kinometro — «Одиссея»</a> ·
+    <a href="https://adpass.ru/spiderman-brand-new-day-best-russian-weekend/">Adpass — уикенд «Паука»</a> ·
+    <a href="https://rtvi.com/lifestyle/piratskaya-odisseya-sobrala-v-rossii-147-mln-rublej-za-vyhodnye/">RTVI/ТАСС — «Одиссея»</a> ·
+    <a href="https://www.championat.ru/cybersport/news-6344478-film-avatar-3-plamya-i-pepel-sobral-v-rossii-bolee-1-mlrd-rublej.html">Чемпионат — «Аватар 3»</a> ·
+    <a href="https://www.kinometro.ru/news/show/name/avatarputvody_svoryrossii_2442">Kinometro — «Аватар 2»</a> ·
+    <a href="https://www.kinometro.ru/release/card/id/44140">Kinometro — «Дюна 2»</a> ·
+    <a href="https://www.rbc.ru/technology_and_media/13/03/2024/65f03e869a794774a9ad9c47">РБК — «Дюна 2»</a> ·
+    <a href="https://www.championat.com/cybersport/news-6687112-film-dyuna-3-2026-data-vyhoda-v-rossii-kogda-vyjdet-v-kinoteatrah-gde-smotret.html">Чемпионат — «Дюна 3» в РФ</a> ·
+    <a href="https://www.kinometro.ru/news/show/name/ru_boxoffice_sixmonth2026_02072026">Kinometro — средний билет 2026</a></li>
+</ul>
+</div>
+
+<footer>Подготовлено 7 декабря 2026. Все цифры — из открытых публикаций; данные за позднюю осень 2026 могут быть уже выше.</footer>
+</div>
+
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+  const C={uz:'#2fb5a8',kz:'#e3b23c',ru:'#8c7cf0'}, N={uz:'Узбекистан',kz:'Казахстан',ru:'Россия'};
+  const tip=document.getElementById('tip');
+  function bindTip(el,text){
+    el.addEventListener('mousemove',e=>{tip.textContent=text;tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'});
+    el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  }
+  const ns='http://www.w3.org/2000/svg';
+  function mk(tag,a,txt){const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+
+  // groups: [{label, bars:[{c, v, lbl, partial}]}]
+  function hbar(id,groups,fmt,title){
+    const host=document.getElementById(id), W=900, left=210, right=110, barH=18, gap=5, gGap=22, top=title?38:12;
+    let h=top; groups.forEach(g=>{h+=g.bars.length*(barH+gap)+gGap}); h+=4;
+    const max=Math.max(...groups.flatMap(g=>g.bars.map(b=>b.v)));
+    const svg=mk('svg',{viewBox:`0 0 ${W} ${h}`,role:'img'});
+    if(title) svg.appendChild(mk('text',{x:0,y:18,fill:'#9aa3b2','font-size':13},title));
+    let y=top;
+    groups.forEach(g=>{
+      const gh=g.bars.length*(barH+gap)-gap;
+      svg.appendChild(mk('text',{x:0,y:y+gh/2+5,fill:'#e9ecf2','font-size':14,'font-weight':600},g.label));
+      g.bars.forEach(b=>{
+        const w=Math.max(2,(W-left-right)*b.v/max);
+        const r=mk('rect',{x:left,y,width:w,height:barH,rx:4,fill:C[b.c],opacity:b.partial?.55:1});
+        svg.appendChild(r);
+        svg.appendChild(mk('text',{x:left+w+8,y:y+barH-4,fill:'#c9ced8','font-size':12.5},(b.tag?b.tag+' · ':'')+fmt(b.v)+(b.partial?' +':'')));
+        bindTip(r,`${N[b.c]}: ${b.lbl}`);
+        y+=barH+gap;
+      });
+      y+=gGap-gap;
+    });
+    host.appendChild(svg);
+  }
+  const usd=v=>'$'+(v>=2?v.toFixed(1):v.toFixed(2)).replace('.',',')+' млн';
+
+  hbar('ch-gross',[
+    {label:'Человек-паук: Новый день',bars:[
+      {c:'uz',v:1.36,lbl:'15 999 млн сум на 1 окт 2026'},
+      {c:'kz',v:7.5,lbl:'3 468 млн ₸ на 13 сен 2026'},
+      {c:'ru',v:25.5,lbl:'2 143 млн ₽ на 20 сен 2026 (серый, оценка)'}]},
+    {label:'Одиссея',bars:[
+      {c:'uz',v:0.82,lbl:'9 666 млн сум на 1 окт 2026'},
+      {c:'kz',v:6.2,lbl:'2 929 млн ₸ на 13 сен 2026'},
+      {c:'ru',v:8.9,lbl:'716 млн ₽ на 16 авг 2026 — промежуточно',partial:true}]},
+    {label:'Аватар: Пламя и пепел',bars:[
+      {c:'uz',v:0.98,lbl:'> 11 561 млн сум, только 2026 год',partial:true},
+      {c:'kz',v:6.0,lbl:'> 3 млрд ₸',partial:true},
+      {c:'ru',v:12.8,lbl:'> 1 млрд ₽ за 2 недели',partial:true}]},
+  ],usd,'Сборы, млн USD · полупрозрачная полоса = нижняя граница (итог выше)');
+
+  const pc=v=>'$'+v.toFixed(3).replace('.',',');
+  hbar('ch-percap',[
+    {label:'Человек-паук: Новый день',bars:[
+      {c:'uz',v:1.36/39.5,lbl:'$1,36 млн / 39,5 млн жителей'},
+      {c:'kz',v:7.5/20.5,lbl:'$7,5 млн / 20,5 млн жителей'},
+      {c:'ru',v:25.5/146,lbl:'$25,5 млн / 146 млн жителей'}]},
+    {label:'Одиссея',bars:[
+      {c:'uz',v:0.82/39.5,lbl:'$0,82 млн / 39,5 млн'},
+      {c:'kz',v:6.2/20.5,lbl:'$6,2 млн / 20,5 млн'},
+      {c:'ru',v:8.9/146,lbl:'$8,9 млн / 146 млн — промежуточно',partial:true}]},
+    {label:'Аватар: Пламя и пепел',bars:[
+      {c:'uz',v:0.98/39.5,lbl:'> $0,98 млн / 39,5 млн',partial:true},
+      {c:'kz',v:6.0/20.5,lbl:'> $6 млн / 20,5 млн',partial:true},
+      {c:'ru',v:12.8/146,lbl:'> $12,8 млн / 146 млн',partial:true}]},
+  ],pc,'Сборы на одного жителя, USD');
+
+  hbar('ch-avatar',[
+    {label:'Казахстан · итог',bars:[
+      {c:'kz',v:6.5,tag:'Путь воды',lbl:'Путь воды: > 3 млрд ₸ (2022–23)',partial:true},
+      {c:'kz',v:6.0,tag:'Пламя и пепел',lbl:'Пламя и пепел: > 3 млрд ₸ (2025–26)',partial:true}]},
+    {label:'Россия · итог / 2 недели',bars:[
+      {c:'ru',v:34,tag:'Путь воды',lbl:'Путь воды: ≥ 2,4 млрд ₽, итог',partial:true},
+      {c:'ru',v:12.8,tag:'Пламя и пепел, 2 нед.',lbl:'Пламя и пепел: > 1 млрд ₽ за 2 недели',partial:true}]},
+  ],usd,'«Аватар: Путь воды» vs «Аватар: Пламя и пепел», млн USD');
+
+  // UZ avatar openings — separate small chart in thousands
+  const host=document.getElementById('ch-avatar');
+  const p=document.createElement('p'); p.className='dim'; p.style.cssText='font-size:13px;margin:10px 0 0';
+  p.innerHTML='<span class="flag f-uz">UZ</span> Первый уикенд: «Путь воды» &gt; $100 тыс → «Пламя и пепел» ≈ $207 тыс (×2). Итогов «Аватара 2» по Узбекистану нет, поэтому сравниваем старты.';
+  host.appendChild(p);
+})();
+</script>
+</body>
+</html>
