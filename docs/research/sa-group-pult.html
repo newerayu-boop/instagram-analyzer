@@ -322,6 +322,21 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-soft)}
 .cockpit .li{border-color:rgba(255,255,255,.08)}
 .cockpit .btn.ghost{background:transparent}
 
+/* audit */
+.asis{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);gap:6px;align-items:center}
+.asis-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.asis-n{padding:9px 11px;border-radius:12px;background:var(--glass-strong);border:1px solid var(--hair);font-size:12.5px}
+.asis-n.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:var(--bad-soft)}
+.asis-arrow{text-align:center;font-size:20px;color:var(--muted);display:flex;flex-direction:column;align-items:center}
+.asis-arrow span{font-size:10.5px;line-height:1.2}
+@media (max-width:900px){.asis{grid-template-columns:minmax(0,1fr)}.asis-arrow{transform:rotate(90deg);height:34px}}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.pains{grid-template-columns:minmax(0,1fr)}}
+.pain{display:flex;flex-direction:column;gap:7px;padding:14px;border-radius:var(--r-md);background:var(--glass-strong);border:1px solid var(--hair);min-width:0}
+.pain-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pain b{font-size:13.8px;line-height:1.4}
+.pain-fix{font-size:13px;color:var(--good);font-weight:600}
+
 /* holding */
 .own{display:flex;flex-direction:column;gap:12px}
 .own-root{align-self:center;text-align:center;padding:14px 20px;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--a1)));color:#fff;max-width:520px}
@@ -576,6 +591,7 @@ const AG = {}; DEPT.forEach(d => d.agents.forEach(a => AG[a[0]] = {id:a[0], n:a[
 const VIEWS = [
   {id:'tour', n:'Экскурсия', ic:'★', c:'var(--a4)', g:'Старт'},
   {id:'holding', n:'Холдинг', ic:'◆', c:'var(--a7)', g:'Старт'},
+  {id:'audit', n:'Аудит: как есть', ic:'!', c:'var(--a3)', g:'Старт', ct:'20'},
   {id:'cockpit', n:'Бортовая панель', ic:'◉', c:'var(--a1)', g:'Верх: управление'},
   {id:'founder', n:'Основатель', ic:'◎', c:'var(--a1)', g:'Верх: управление', ct:'5'},
   {id:'top', n:'Топ-менеджмент', ic:'▲', c:'var(--a2)', g:'Верх: управление', ct:'6'},
@@ -643,7 +659,7 @@ $('#v-tour').innerHTML = `
     <li>Брак и простой линии видны в конце смены</li>
     <li>Основатель узнаёт о проблеме, когда она уже стоит денег</li></ul></div>
   <div class="card" style="border-color:color-mix(in srgb,var(--accent) 40%,transparent)"><h3>Точка B — через 12 месяцев</h3><ul>
-    <li>Загрузка Geotex — 74%, Rebar — 62% (цель пилота, демо)</li>
+    <li>Загрузка Geotex — 74%, Rebar — 34% (сейчас ~25–30% по плану продаж; демо)</li>
     <li>Все цифры в одном пульте, обновляются сами каждые 5 минут</li>
     <li>Ответ клиенту — до 1 минуты, 24/7, на узбекском и русском</li>
     <li>Каждый подходящий тендер найден в день публикации, пакет готов за 2 часа</li>
@@ -662,7 +678,7 @@ const DECISIONS = [
   {t:'Поднять цену Geotex 300–450 на 5%', why:'Geo Guard поднял цены на 7%, Sanfa — на 4% за неделю. Спрос по тендерам за месяц +18%. Наш прайс ниже рынка на 11%.', eff:'+96 млн сум в месяц к марже', by:['price','kp'], risk:'Риск: 2 дилера могут попросить отсрочку'},
   {t:'Закупить 140 т ПЭТ-волокна сейчас', why:'Цена у поставщика растёт третью неделю (+6%). Запаса хватит на 11 дней, в плане — 3 крупных тендера.', eff:'экономия ~210 млн сум к цене через месяц', by:['buy','fc'], risk:'Заморозит 1,9 млрд сум на 5 недель'},
   {t:'Подать заявку: тендер А-380, лот 4', why:'52 000 м², 450 г/м², Каракалпакстан. Мы поставляли на соседний участок. Вероятность победы 64%, маржа 31%.', eff:'+1,9 млрд сум выручки', by:['radar','tdoc'], risk:'Отгрузка совпадает с пиком — нужна 3-я смена на 2 недели'},
-  {t:'Перевести линию Rebar-2 на Ø8 на 2 недели', why:'Дилеры Казахстана заказали 180 тыс. п.м Ø8. Склад Ø8 закончится через 9 дней.', eff:'+2,3 млрд сум, склад без дефицита', by:['fc','disp'], risk:'Ø12 упадёт до 14 дней запаса'},
+  {t:'Перевести линию Rebar-2 на Ø8 на 2 недели', why:'Дилеры Казахстана заказали 180 тыс. п.м Ø8. Склад Ø8 закончится через 9 дней.', eff:'+0,8 млрд сум, склад без дефицита', by:['fc','disp'], risk:'Ø12 упадёт до 14 дней запаса'},
   {t:'Заменить игольную доску NL-3 в ночную смену', why:'Предиктивный ТО: износ игл 92%, вибрация растёт 4 дня. Если ждать — 70% вероятность поломки за 10 дней.', eff:'не потерять ~9 часов простоя (~140 тыс. м²)', by:['pdm','oee'], risk:'Ночная смена −35% выпуска'}
 ];
 const ASK = {
@@ -677,14 +693,14 @@ $('#v-founder').innerHTML = `
 <div class="g21">
   <div class="sec">
     <div class="glass pad brief"><span class="av" style="background:linear-gradient(135deg,var(--accent),var(--a6))">AI</span><div><b>Утренний бриф от главного AI-ассистента</b> <button class="btn ghost" type="button" id="speakBtn" style="margin-left:6px;padding:5px 10px;font-size:12px">▶ Прослушать</button>
-      <p style="margin-top:6px" id="briefText">Доброе утро. За вчера: выручка 612 млн сум (+8% к плану), отгружено 18 400 м² Geotex и 11,6 т арматуры. Найдено 3 новых тендера, один подходит — А-380, лот 4. Брак на линии Geotex-1 вырос до 2,4% — причина найдена. Касса 18,4 млрд сум, разрыва на 8 недель нет. <b>Нужно ваше решение по 5 вопросам.</b></p></div></div>
+      <p style="margin-top:6px" id="briefText">Доброе утро. За вчера: выручка 270 млн сум (+8% к плану), отгружено 18 400 м² Geotex и 4,7 т арматуры. Найдено 3 новых тендера, один подходит — А-380, лот 4. Брак на линии Geotex-1 вырос до 2,4% — причина найдена. Касса 18,4 млрд сум, разрыва на 8 недель нет. <b>Нужно ваше решение по 5 вопросам.</b></p></div></div>
     <div class="g4">
-      ${kpi('Выручка Geotex + Rebar', '13,6', 'млрд сум', '▲ 9% к плану')}
+      ${kpi('Выручка Geotex + Rebar', '8,1', 'млрд сум', '▲ 9% к плану')}
       ${kpi('Валовая маржа', '28,4', '%', '▲ 1,6 п.п.')}
       ${kpi('Касса', '18,4', 'млрд сум', '8 недель без разрыва')}
       ${kpi('Дебиторка', '9,2', 'млрд сум', '1,1 млрд просрочено', 'wn')}
       ${kpi('Загрузка Geotex', '74', '%', 'была ~20%')}
-      ${kpi('Загрузка Rebar', '62', '%', '▲ 7 п.п. за квартал')}
+      ${kpi('Загрузка Rebar', '34', '%', '▲ 7 п.п. за квартал')}
       ${kpi('OEE заводов', '76', '%', 'цель 80%', 'wn')}
       ${kpi('Брак', '1,7', '%', 'был ~4%')}
     </div>
@@ -695,7 +711,7 @@ $('#v-founder').innerHTML = `
       <div class="notch"></div>
       <div style="font-family:var(--f-display);font-weight:800;font-size:22px;padding:0 4px">Доброе утро</div>
       <div class="g2" style="grid-template-columns:1fr 1fr;gap:8px">
-        <div class="widget"><div class="l">Выручка вчера</div><div class="v">612 млн</div><div class="up" style="font-size:11px;font-weight:600">+8% к плану</div></div>
+        <div class="widget"><div class="l">Выручка вчера</div><div class="v">270 млн</div><div class="up" style="font-size:11px;font-weight:600">+8% к плану</div></div>
         <div class="widget"><div class="l">Касса</div><div class="v">18,4 млрд</div><div style="font-size:11px;color:var(--muted)">сум</div></div>
       </div>
       <div class="widget"><div class="l">Выручка, 30 дней</div>${spark([410,452,430,498,520,505,560,548,590,575,602,598,612,630,612], 60)}</div>
@@ -734,7 +750,7 @@ document.addEventListener('click', e => {
 document.getElementById('v-founder').insertAdjacentHTML('beforeend', `<div class="glass pad sec"><div class="sec-h"><h2>Пульт в Telegram</h2><p>решения утверждаются там, где основатель и так проводит день</p></div>
 <div class="tg-wrap"><div class="tg"><div class="tg-h"><span class="av" style="background:var(--brand,var(--accent))">SA</span><div><b>SA Пульт</b><span>бот холдинга</span></div></div>
   <div class="tg-body" id="tgBody">
-    <div class="tg-m">☀️ <b>07:30 · Бриф</b><br>Выручка вчера 612 млн сум (+8% к плану). Касса 18,4 млрд. Нужно 5 решений.</div>
+    <div class="tg-m">☀️ <b>07:30 · Бриф</b><br>Выручка вчера 270 млн сум (+8% к плану). Касса 18,4 млрд. Нужно 5 решений.</div>
     <div class="tg-m">💰 <b>Решение 1 из 5</b><br>Поднять цену Geotex 300–450 на 5%. Конкуренты подняли на 4–7%. Эффект: +96 млн сум в месяц.<div class="tg-btns"><button type="button" data-tg="ok">✅ Утвердить</button><button type="button" data-tg="later">⏸ Отложить</button><button type="button" data-tg="ask">💬 Почему?</button></div></div>
   </div></div>
   <div class="list tg-why"><div class="li"><span class="pill b">1</span><div class="t"><b>Ничего нового устанавливать не нужно</b> — бот в Telegram, которым уже пользуется вся компания</div></div><div class="li"><span class="pill b">2</span><div class="t"><b>Одно нажатие</b> — решение уходит исполнителю, агент отчитается вечером</div></div><div class="li"><span class="pill b">3</span><div class="t"><b>«Почему?»</b> — агент объясняет расчёт и даёт ссылку на цифры в пульте</div></div><div class="li"><span class="pill b">4</span><div class="t"><b>Голосом</b> — бриф можно прослушать по дороге на завод</div></div></div></div></div>`);
@@ -826,7 +842,7 @@ function showStage(id, stages, i){
 plant('geotex', 'Линия Dilo: от кипы волокна до паспорта рулона', 'Завод Geotex · Ургенч · иглопробивной геотекстиль', GX,
   [['Выпуск сегодня','18 400','м²','план 17 000'],['OEE','78','%','▲ 21 п.п.'],['Плотность (σ)','±2,1','%','допуск ±3%'],['Брак','1,6','%','было ~4%']], EVENTS_G, 'Vision-контроль полотна');
 plant('rebar', 'Пултрузия: от ровинга до бухты с QR', 'Завод Rebar · Сардоба · базальтовая и стеклокомпозитная арматура', RB,
-  [['Выпуск сегодня','11,6','т','6 линий'],['OEE','71','%','▲ 15 п.п.'],['Прочность','1 240','МПа','ГОСТ 31938'],['Брак','2,1','%','цель 1,5%','wn']], EVENTS_R, 'Vision стержня: диаметр и навивка');
+  [['Выпуск сегодня','4,7','т','план 4,3'],['OEE','71','%','▲ 15 п.п.'],['Прочность','1 240','МПа','ГОСТ 31938'],['Брак','2,1','%','цель 1,5%','wn']], EVENTS_R, 'Vision стержня: диаметр и навивка');
 const KG = [
   {n:'Карьер и приёмка базальта', s:[['Приход базальта','420 т/сут'],['Фракция','40–120 мм'],['Анализ партии','в норме']], ai:'Агент закупок проверяет каждую партию со своего карьера', a:['buy']},
   {n:'Дробление и шихта', s:[['Подача шихты','2,6 т/ч'],['Состав','базальт + добавки'],['Модуль кислотности','в норме']], ai:'Агент печи подбирает шихту под марку плиты', a:['melt']},
@@ -856,7 +872,7 @@ function gauge(v, max, unit, color, big){
 }
 const PL = [
   {id:'geotex', n:'Geotex', w:'Ургенч · геотекстиль', c:'#19ac62', oee:78, load:74, out:'370 тыс. м²', rev:'1,6', q:'1,6%', sig:'NL-3: замена игл ночью', st:'w'},
-  {id:'rebar', n:'Rebar Uzbekistan', w:'Сардоба · композит', c:'#e31e24', oee:71, load:62, out:'260 т', rev:'12,0', q:'2,1%', sig:'Ø8: склад на 9 дней', st:'w'},
+  {id:'rebar', n:'Rebar Uzbekistan', w:'Сардоба · композит', c:'#e31e24', oee:71, load:34, out:'141 т', rev:'6,5', q:'2,1%', sig:'Ø8: склад на 9 дней', st:'w'},
   {id:'kig', n:'KIG · Thermo Plus', w:'Ургенч · базальтовая вата', c:'#2be0cb', oee:82, load:78, out:'1 950 т', rev:'9,4', q:'1,2%', sig:'Связующее у верхней границы', st:'g'}
 ];
 const GOALS = [['Расширение KIG до 100 тыс. т (ЕБРР)', 22, 'проект идёт по плану'], ['Загрузка Geotex ≥ 70%', 100, 'достигнуто: 74%'], ['Экспорт — 25% выручки', 60, 'сейчас 15%'], ['ISO 14001 на трёх заводах', 33, '1 из 3'], ['Систематизация: уровень 5', 60, 'сейчас уровень 3']];
@@ -866,7 +882,7 @@ $('#v-cockpit').innerHTML = `
 <div class="cockpit">
   <div class="ck s3 ck-health"><span class="ck-l">Состояние холдинга</span>${gauge(82, 100, '', 'url(#ckg)', 1)}<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ckg" x1="0" x2="1"><stop offset="0" stop-color="#0a8f95"/><stop offset="1" stop-color="#2be0cb"/></linearGradient></defs></svg><b>из 100 · хорошее</b><span class="ck-s">3 сигнала, 5 решений ждут вас</span></div>
   <div class="ck s9 ck-strip">
-    ${[['Выручка, месяц','23,0','млрд сум','▲ 9% к плану','up'],['Прогноз года','268','млрд сум','≈ $21 млн','up'],['Валовая маржа','27,6','%','▲ 1,4 п.п.','up'],['EBITDA','18','%','цель 20%','wn'],['Касса холдинга','31,2','млрд сум','разрыва нет','up'],['Дебиторка','14,6','млрд сум','просрочка 1,4 млрд','wn']].map(k => `<div class="ck-k"><span class="ck-l">${k[0]}</span><b>${k[1]}<small> ${k[2]}</small></b><span class="${k[4]}">${k[3]}</span></div>`).join('')}
+    ${[['Выручка, месяц','17,5','млрд сум','▲ 9% к плану','up'],['Прогноз года','210','млрд сум','≈ $17 млн','up'],['Валовая маржа','27,6','%','▲ 1,4 п.п.','up'],['EBITDA','18','%','цель 20%','wn'],['Касса холдинга','31,2','млрд сум','разрыва нет','up'],['Дебиторка','14,6','млрд сум','просрочка 1,4 млрд','wn']].map(k => `<div class="ck-k"><span class="ck-l">${k[0]}</span><b>${k[1]}<small> ${k[2]}</small></b><span class="${k[4]}">${k[3]}</span></div>`).join('')}
   </div>
   ${PL.map(p => `<div class="ck s4 ck-plant" style="--pc:${p.c}"><div class="ck-ph"><span class="lamp ${p.st}"></span><div><b>${p.n}</b><span class="ck-s">${p.w}</span></div><button class="btn ghost" type="button" data-go="${p.id}">Открыть</button></div>
     <div class="ck-pg"><div>${gauge(p.oee, 100, '%', p.c)}<span class="ck-s" style="text-align:center;display:block">OEE</span></div><div class="ck-rows"><div><span>Загрузка</span><b>${p.load}%</b></div><div class="bar-t"><i style="width:${p.load}%;background:${p.c}"></i></div><div><span>Выпуск, мес</span><b>${p.out}</b></div><div><span>Выручка, мес</span><b>${p.rev} млрд</b></div><div><span>Брак</span><b>${p.q}</b></div></div></div>
@@ -888,8 +904,8 @@ $('#v-cockpit').innerHTML = `
     </svg>
     <div class="ck-legend"><span><i style="background:#19ac62"></i>Geotex</span><span><i style="background:#e31e24"></i>Rebar</span><span><i style="background:#2be0cb"></i>KIG</span><span>пунктир — экспорт</span></div></div>
   <div class="ck s5"><div class="ck-h"><b>Откуда выручка</b><span class="ck-s">месяц</span></div>
-    <span class="ck-l">По заводам</span><div class="stack">${[['Rebar',52,'#e31e24'],['KIG',41,'#2be0cb'],['Geotex',7,'#19ac62']].map(x => `<i style="width:${x[1]}%;background:${x[2]}" title="${x[0]} ${x[1]}%"></i>`).join('')}</div>
-    <div class="ck-rows">${[['Rebar','52%'],['KIG · Thermo Plus','41%'],['Geotex','7%']].map(x => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+    <span class="ck-l">По заводам</span><div class="stack">${[['KIG',54,'#2be0cb'],['Rebar',37,'#e31e24'],['Geotex',9,'#19ac62']].map(x => `<i style="width:${x[1]}%;background:${x[2]}" title="${x[0]} ${x[1]}%"></i>`).join('')}</div>
+    <div class="ck-rows">${[['KIG · Thermo Plus','54%'],['Rebar','37%'],['Geotex','9%']].map(x => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
     <span class="ck-l" style="margin-top:8px">По каналам</span><div class="stack">${[31,28,26,15].map((x, i) => `<i style="width:${x}%;background:var(--accent);opacity:${1 - i * .2}"></i>`).join('')}</div>
     <div class="ck-rows">${[['Тендеры и госзаказ','31%'],['Дилеры','28%'],['Прямые B2B','26%'],['Экспорт','15%']].map(x => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></div>
   <div class="ck s6"><div class="ck-h"><b>Стратегические цели</b><span class="ck-s">на 12–18 месяцев</span></div>
@@ -913,7 +929,7 @@ $('#v-cockpit').innerHTML = `
     <button class="btn pri" type="button" id="repBtn">Подготовить отчёт</button><div id="repOut" class="rep-out"></div></div>
 </div>
 <p class="note">Идеальная картина через 12–18 месяцев. Цифры демонстрационные, связаны между собой: выручка трёх заводов = выручке холдинга.</p>`;
-const WB = {rev:{g:1.6, r:12.0, k:9.4}, raw:{g:.55, r:.45, k:.40}, gp:6.35, cash:35.9};
+const WB = {rev:{g:1.6, r:6.5, k:9.4}, raw:{g:.55, r:.45, k:.40}, gp:4.83, cash:35.9};
 function whatIf(){
   const raw = +$('#wiRaw').value / 100, fx = +$('#wiFx').value / 100, kl = +$('#wiKig').value, gx = +$('#wiGx').value / 100;
   [['wiRaw', raw * 100, '%'], ['wiFx', fx * 100, '%'], ['wiKig', kl, '%'], ['wiGx', gx * 100, '%']].forEach(x => $('#' + x[0] + 'o').textContent = (x[0] !== 'wiKig' && x[1] > 0 ? '+' : '') + x[1] + x[2]);
@@ -926,7 +942,7 @@ function whatIf(){
   const cash = WB.cash + 3 * (gp - WB.gp), m = gp / rev * 100;
   const d = (v, u) => `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '▲ +' : '▼ '}${fmt(v, 2)} ${u}</span>`;
   $('#wiP').textContent = fmt(gp, 2) + ' млрд'; $('#wiPd').innerHTML = d(gp - WB.gp, 'млрд');
-  $('#wiM').textContent = fmt(m, 1) + '%'; $('#wiMd').innerHTML = d(m - WB.gp / 23 * 100, 'п.п.');
+  $('#wiM').textContent = fmt(m, 1) + '%'; $('#wiMd').innerHTML = d(m - WB.gp / 17.5 * 100, 'п.п.');
   $('#wiC').textContent = fmt(cash, 1) + ' млрд'; $('#wiCd').innerHTML = d(cash - WB.cash, 'млрд');
   const drivers = [['цена сырья', dRaw], ['курс доллара', dFx], ['загрузка KIG', dKig], ['цена Geotex', dGx]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   const top = drivers[0];
@@ -934,7 +950,7 @@ function whatIf(){
 }
 ['wiRaw', 'wiFx', 'wiKig', 'wiGx'].forEach(id => $('#' + id).addEventListener('input', whatIf)); whatIf();
 const REP = {
-  board:{steps:['Сверяю выручку и маржу трёх заводов…','Собираю отклонения от плана и причины…','Готовлю решения на утверждение…'], out:`<b>Отчёт совету директоров · октябрь</b><div class="list"><div class="li"><span class="pill g">Итог</span><div class="t">Выручка 23,0 млрд сум (+9% к плану), маржа 27,6%, касса 31,2 млрд</div></div><div class="li"><span class="pill b">Заводы</span><div class="t">KIG — лучший по OEE (82%); Rebar отстаёт по браку (2,1%), план исправления — режимы печи</div></div><div class="li"><span class="pill w">Риски</span><div class="t">Сырьё дорожает 3 недели; просрочка Yo'l Qurilish — 640 млн</div></div><div class="li"><span class="pill b">Решения</span><div class="t">Цена Geotex +5%, закупка 140 т волокна, тендер А-380 лот 4</div></div></div>`},
+  board:{steps:['Сверяю выручку и маржу трёх заводов…','Собираю отклонения от плана и причины…','Готовлю решения на утверждение…'], out:`<b>Отчёт совету директоров · октябрь</b><div class="list"><div class="li"><span class="pill g">Итог</span><div class="t">Выручка 17,5 млрд сум (+9% к плану), маржа 27,6%, касса 31,2 млрд</div></div><div class="li"><span class="pill b">Заводы</span><div class="t">KIG — лучший по OEE (82%); Rebar отстаёт по браку (2,1%), план исправления — режимы печи</div></div><div class="li"><span class="pill w">Риски</span><div class="t">Сырьё дорожает 3 недели; просрочка Yo'l Qurilish — 640 млн</div></div><div class="li"><span class="pill b">Решения</span><div class="t">Цена Geotex +5%, закупка 140 т волокна, тендер А-380 лот 4</div></div></div>`},
   ebrd:{steps:['Беру энергию, выбросы, отходы KIG за квартал…','Сверяю с планом действий ЕБРР…','Собираю показатели охраны труда…'], out:`<b>Квартальный отчёт для ЕБРР · KIG</b><div class="list"><div class="li"><span class="pill g">ESR3</span><div class="t">Энергия на тонну −6% к кварталу, отходы учтены по каждой партии</div></div><div class="li"><span class="pill g">ESR4</span><div class="t">146 дней без травм, 100% персонала прошли инструктаж</div></div><div class="li"><span class="pill b">План</span><div class="t">Выполнено 7 из 12 пунктов плана действий, 2 — в работе</div></div><div class="li"><span class="pill b">Проект</span><div class="t">Расширение до 100 тыс. т: проект идёт по графику, освоено 22%</div></div></div>`}
 };
 let repCur = 'board';
@@ -1086,6 +1102,79 @@ $('#v-road').innerHTML = `
   <div class="card"><h3>Люди</h3><p class="note" style="margin-top:6px">Владелец процесса в каждом отделе — 2 часа в неделю. Один ответственный за внедрение со стороны компании.</p></div>
   <div class="card"><h3>Оборудование (этап 3)</h3><p class="note" style="margin-top:6px">Камеры на выходе линий, датчики вибрации и тока на иглопробивных машинах, сбор данных с контроллеров линий.</p></div>
 </div></div>`;
+
+/* ---------- AUDIT (meetings 07.11–09.12.2026) ---------- */
+const MEET = [['07.11','Онлайн: директора Rebar и Geotex','Первое знакомство, боли по продажам и задачам'],['20.11','Завод Rebar','Процессы продаж, учёта, цена и безопасность'],['21.11','Созвон по Geotex','Состав агентов, этапы, права доступа'],['30.11','Zoom: руководитель проекта Geotex','Склад, закупки, отгрузки, инвентаризация'],['09.12','Офис SA GROUP, член правления по AI','Агент установлен в группы, первый дашборд']];
+const PEOPLE = [['Член правления по AI-интеграции','Главный заказчик пульта. Хочет видеть всё и «не терять поручённое». Сам тестирует агента','b'],['Директор Rebar','40 сотрудников. Сам ведёт Google Sheets и пишет свою ERP. Осторожен, решает через эксперимент','w'],['Замдиректора Rebar по продажам','Ведёт план/факт и дебиторку. Боль — цены конкурентов и обзвон базы','b'],['Директор завода Geotex','Производство в Хорезме','q'],['Руководитель проекта Geotex','Ташкент. Excel по понедельникам. Сам попросил ассистента по задачам','b'],['Технолог (с ноября)','Отвечает за брак и мощность Geotex, до ежедневных данных ещё не дошёл','q']];
+const PAINS = [
+  ['Rebar','Директор вручную переносит данные: Excel с завода → Google Sheets → своя ERP','20.11','r','crm','Агент сам забирает Excel и сообщения, проверяет диапазоны (вес ±10 кг) и пишет в ERP после подтверждения'],
+  ['Rebar','План продаж 5 млрд сум в месяц смотрят «когда нужно», ежедневной картины нет','20.11','w','cash','План/факт по каждому продавцу обновляется сам каждое утро'],
+  ['Rebar','База 1 000–10 000+ номеров ни разу не обзванивалась, оператора не нашли','20.11','r','mgr','Голосовой агент: до 40 звонков параллельно, горячий лид — менеджеру в Telegram'],
+  ['Rebar','Цены конкурентов неизвестны — узнают звонками','20.11','w','price','Агент собирает цены рынка каждое утро, как у METIKS'],
+  ['Rebar','Звонки не записываются, работу 3 продавцов не видно','20.11','w','calls','Каждый звонок записан и оценён, ошибки — на утренней планёрке'],
+  ['Rebar','Должников обзванивают вручную раз в 2 недели','20.11','w','ar','Агент дебиторки напоминает каждый день, по сумме и дням просрочки'],
+  ['Rebar','Тендеры смотрит брокер раз в 3–4 дня','07.11','q','radar','Тендерный радар каждое утро с разбором ТЗ'],
+  ['Geotex','Закупки в Хорезме не фиксируются — документ «в телефоне»','30.11','r','buy','Фото накладной в группу → агент вносит приход и сверяет с оплатой'],
+  ['Geotex','Наличные закупки не попадают в 1С','30.11','r','acc','Каждая наличная закупка — с фото чека, агент сводит с кассой'],
+  ['Geotex','Приход вносят наполовину, списание со склада не делается','30.11','r','wh','Складской бот: выдача по QR и фото, остаток виден в моменте'],
+  ['Geotex','Инвентаризация раз в 2 месяца — каждый раз расхождение','30.11','r','wh','Ежедневная сверка остатков, расхождение видно в тот же день'],
+  ['Geotex','Отгружают не тот рулон, ошибки в накладной, споры с клиентом','30.11','r','disp','Агент сверяет QR рулона с заказом до погрузки и блокирует ошибку'],
+  ['Geotex','Учёт в Excel раз в неделю вместо онлайн','09.12','w','oee','Данные смены попадают в пульт сразу после пересменки'],
+  ['Geotex','Замена людей не помогла: заведующего складом уволили — ошибки остались','30.11','w','tab','Проблема в системе, а не в человеке: агент держит дисциплину ввода'],
+  ['Холдинг','Поручения теряются в десятках Telegram-групп, неясно, на каком этапе задача','09.12','r','crm','Контроль поручений: светофор каждое утро, напоминания исполнителю'],
+  ['Холдинг','Два завода ведут учёт по-разному: Rebar — Google Sheets, Geotex — Excel','09.12','w','cash','Единый стандарт данных и один пульт на оба завода'],
+  ['Холдинг','Цифры собираются «со слов директоров»','20.11','r','spc','Цифры из первичных данных, с источником у каждой'],
+  ['Холдинг','Перебои со светом на производстве — только в отчётах группы','09.12','q','oee','Простой по причине «свет» считается в часах и деньгах'],
+  ['Холдинг','Прошлый инструмент заглох через неделю (ноябрь)','09.12','w','tab','Сопровождение и внедрение сверху вниз, контрольные точки каждую неделю'],
+  ['Холдинг','Безопасность данных и закон — главный вопрос','09.12','w','acc','Только чтение на старте, роли, шифрование, персональные данные — в Узбекистане']
+];
+$('#v-audit').innerHTML = `
+<div class="vh"><div class="eyebrow">Аудит бизнес-процессов · 5 встреч · 07.11–09.12.2026</div><h1>Что мы увидели: <em>системы нет, всё держится на людях</em></h1>
+<p class="lede">Цифры живут в Excel, Google Sheets, 1С и десятках Telegram-групп. Директор Rebar сам переносит данные между таблицами, Geotex раз в неделю заполняет Excel, а основатели получают цифры со слов директоров. Ниже — 20 точек, где теряются деньги и время, и агент, который закрывает каждую.</p></div>
+<div class="g4">${kpi('Встреч проведено','5','','07.11–09.12')}${kpi('Точек потерь','20','','9 — критичные','dn')}${kpi('Систем учёта','5','','1С · Excel · Sheets · ERP · Telegram','wn')}${kpi('Единых отчётов','0','','собираются вручную','dn')}</div>
+<div class="glass pad sec"><div class="sec-h"><h2>Как сейчас текут данные</h2><p>красное — где теряются или искажаются</p></div>
+  <div class="asis">
+    <div class="asis-col"><span class="ck-l">Где рождаются</span>${['Excel с завода','Telegram-группы отделов','SMS банков о поступлениях','Телефон закупщика в Хорезме','Бумажная накладная'].map((x, i) => `<div class="asis-n${i === 3 || i === 4 ? ' bad' : ''}">${x}</div>`).join('')}</div>
+    <div class="asis-arrow">→<span>вручную</span></div>
+    <div class="asis-col"><span class="ck-l">Кто переносит</span><div class="asis-n bad">Директор Rebar — сам</div><div class="asis-n bad">Руководитель проекта Geotex — по понедельникам</div><div class="asis-n">Бухгалтерия</div></div>
+    <div class="asis-arrow">→<span>частично</span></div>
+    <div class="asis-col"><span class="ck-l">Где хранится</span><div class="asis-n">Google Sheets</div><div class="asis-n">Excel</div><div class="asis-n">1С</div><div class="asis-n">Своя ERP (тест)</div><div class="asis-n">QR-склад (сырой)</div></div>
+    <div class="asis-arrow">→<span>«когда нужно»</span></div>
+    <div class="asis-col"><span class="ck-l">Кто видит</span><div class="asis-n bad">Основатели — со слов директоров</div><div class="asis-n bad">Инвентаризация — раз в 2 месяца</div></div>
+  </div></div>
+<div class="g2">
+  <div class="glass pad sec"><div class="sec-h"><h2>Кто есть кто</h2><p>роли, а не оценки людей</p></div><div class="list">${PEOPLE.map(x => `<div class="li"><span class="pill ${x[2]}">${x[2] === 'b' ? 'ключевой' : x[2] === 'w' ? 'осторожен' : 'участник'}</span><div class="t"><b>${x[0]}</b><br><span class="note">${x[1]}</span></div></div>`).join('')}</div></div>
+  <div class="glass pad sec"><div class="sec-h"><h2>Встречи</h2><p>на чём основан аудит</p></div><div class="list">${MEET.map(m => `<div class="li"><span class="tm">${m[0]}</span><div class="t"><b>${m[1]}</b><br><span class="note">${m[2]}</span></div></div>`).join('')}</div>
+    <a class="btn pri" href="https://claude.ai/artifact/JJsBbixKD7bqdeg7yTnLio" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none">Коммерческое предложение →</a><div class="card" style="margin-top:6px"><b>Уже сделано 09.12:</b> агент добавлен в рабочие группы (только чтение), подключён к Google Sheets на чтение, настроен утренний отчёт в 9:00. Неделя теста — затем донастройка.</div></div>
+</div>
+<div class="glass pad sec"><div class="sec-h"><h2>20 точек потерь и что их закрывает</h2><p>дата — встреча, где это прозвучало</p></div>
+  <div class="seg" id="auSeg">${['Все','Rebar','Geotex','Холдинг'].map((x, i) => `<button type="button" data-au="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}</div>
+  <div class="pains" id="auList"></div></div>`;
+function auRender(f){ $('#auList').innerHTML = PAINS.filter(x => f === 'Все' || x[0] === f).map(x => `<div class="pain"><div class="pain-h"><span class="pill ${x[3]}">${x[3] === 'r' ? 'критично' : x[3] === 'w' ? 'важно' : 'наблюдать'}</span><span class="note">${x[0]} · ${x[2]}</span></div><b>${x[1]}</b><div class="pain-fix">→ ${x[5]}</div>${agentChip(x[4])}</div>`).join(''); }
+auRender('Все');
+document.addEventListener('click', e => { const b = e.target.closest('[data-au]'); if (!b) return; document.querySelectorAll('[data-au]').forEach(x => x.setAttribute('aria-pressed', x === b)); auRender(b.dataset.au); });
+
+/* plant audit blocks */
+const plantAudit = (id, rows) => document.getElementById('v-' + id).insertAdjacentHTML('beforeend', `<div class="glass pad sec"><div class="sec-h"><h2>Аудит завода: что мешает сейчас → что делает агент</h2><button class="btn ghost" type="button" data-go="audit">Весь аудит →</button></div><div class="pains">${rows.map(i => PAINS[i]).map(x => `<div class="pain"><div class="pain-h"><span class="pill ${x[3]}">${x[3] === 'r' ? 'критично' : 'важно'}</span><span class="note">встреча ${x[2]}</span></div><b>${x[1]}</b><div class="pain-fix">→ ${x[5]}</div></div>`).join('')}</div></div>`);
+plantAudit('geotex', [7, 9, 10, 11]);
+plantAudit('rebar', [0, 2, 3, 4]);
+
+/* founder: control of assignments + month to month + growth */
+document.getElementById('v-founder').insertAdjacentHTML('beforeend', `<div class="glass pad sec"><div class="sec-h"><h2>Контроль поручений</h2><p>агент читает все рабочие группы и голосовые · светофор каждое утро в 9:00</p></div>
+  <div class="tbl"><table><thead><tr><th>Кто</th><th>Поручено</th><th>В срок</th><th>Просрочено</th><th>Что не сделано</th></tr></thead><tbody>
+  ${[['Руководитель проекта Geotex',14,11,2,'отчёт понедельника — сдан','g'],['Директор завода Geotex',9,7,2,'2 заявки на сырьё без ответа','w'],['Закупки, Хорезм',6,3,3,'приход за 3 закупки не внесён','r'],['Склад Geotex',8,6,2,'2 накладные без фото рулона','w'],['Директор Rebar',12,12,0,'—','g'],['Продажи Rebar',10,8,2,'2 должника без звонка','w']].map(r => `<tr><td><span class="lamp ${r[5]}" style="display:inline-block;margin-right:8px"></span><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n ${r[3] ? 'dn' : ''}">${r[3]}</td><td>${r[4]}</td></tr>`).join('')}
+  </tbody></table></div><p class="note">Агент напоминает исполнителю в его группе, отмечая по имени. Основатель видит только то, что требует внимания. Демо-данные.</p></div>
+<div class="g2">
+  <div class="glass pad sec"><div class="sec-h"><h2>Месяц к месяцу</h2><p>ноябрь → декабрь · демо</p></div><div class="tbl"><table><thead><tr><th>Показатель</th><th>Ноябрь</th><th>Декабрь</th><th>Δ</th></tr></thead><tbody>
+  ${[['Выручка Rebar, млрд сум','5,1','5,6','+10%','up'],['Выручка Geotex, млрд сум','1,4','1,6','+14%','up'],['Дебиторка, млрд сум','9,8','9,2','−6%','up'],['Поручений в срок','61%','83%','+22 п.п.','up'],['Расхождение склада Geotex','2,4%','0,6%','−1,8 п.п.','up'],['Звонков по базе Rebar','0','1 240','новое','up']].map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n ${r[4]}">${r[3]}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="glass pad sec"><div class="sec-h"><h2>Точки роста</h2><p>что даст больше всего денег</p></div><div class="list">
+    <div class="li"><span class="pill b">1</span><div class="t"><b>Загрузка Rebar.</b> План 5 млрд сум в месяц — это примерно 25–30% мощности 5 000 т в год. Каждые +10% загрузки — около +2 млрд сум выручки в месяц</div></div>
+    <div class="li"><span class="pill b">2</span><div class="t"><b>Обзвон холодной базы</b> 1 000–10 000+ номеров, с которыми ещё никто не говорил</div></div>
+    <div class="li"><span class="pill b">3</span><div class="t"><b>Цены конкурентов каждое утро</b> — прайс по рынку, а не на ощупь</div></div>
+    <div class="li"><span class="pill b">4</span><div class="t"><b>Склад Geotex без расхождений</b> — деньги перестают теряться между приходом и отгрузкой</div></div>
+  </div><p class="note">Оценка загрузки — по плану продаж и прайсу rebar.uz (~45 млн сум за тонну); уточним по факту.</p></div>
+</div>`);
 
 /* ---------- HOLDING ---------- */
 const OI = 'https://orginfo.uz/ru/organization/';
@@ -1301,7 +1390,7 @@ const SL = [
   {id:'pp', g:'Бизнес', l:'…экономия на закупках', v:2, min:0, max:6, st:.5, u:'%'},
   {id:'tw', g:'Бизнес', l:'Дополнительно выигранных тендеров в год', v:6, min:0, max:20, st:1, u:''},
   {id:'tm', g:'Бизнес', l:'…маржа одного тендера', v:15, min:3, max:60, st:1, u:'тыс. $'},
-  {id:'rev', g:'Бизнес', l:'Выручка холдинга в год', v:13, min:3, max:60, st:1, u:'млн $'},
+  {id:'rev', g:'Бизнес', l:'Выручка холдинга в год', v:17, min:3, max:60, st:1, u:'млн $'},
   {id:'ard', g:'Бизнес', l:'Сокращение дебиторки', v:15, min:0, max:45, st:1, u:'дней'},
   {id:'inv', g:'Вложения', l:'Внедрение (разово)', v:60, min:10, max:300, st:5, u:'тыс. $'},
   {id:'sub', g:'Вложения', l:'Поддержка и AI в месяц', v:4, min:1, max:20, st:.5, u:'тыс. $'}

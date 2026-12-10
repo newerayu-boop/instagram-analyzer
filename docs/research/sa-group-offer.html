@@ -1,0 +1,339 @@
+<title>Предложение SA GROUP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one long proposal page — dark-teal hero instrument panel, then white cards on a mint field; brand SA GROUP teal #074D52 + turquoise #2BE0CB. */
+:root{
+  --bg:#eef4f4; --fg:#12222a; --muted:#566569; --faint:#8b989c;
+  --brand:#074d52; --brand2:#0a8f95; --turq:#2be0cb; --accent:#0a7a7f; --accent-soft:rgba(10,122,127,.1);
+  --gold:#c99a2e; --good:#15a05c; --warn:#d68a00; --bad:#df2f2f;
+  --good-soft:rgba(21,160,92,.11); --warn-soft:rgba(214,138,0,.12); --bad-soft:rgba(223,47,47,.1);
+  --card:#ffffff; --card2:#f6faf9; --hair:rgba(7,77,82,.1); --shadow:rgba(7,77,82,.14);
+  --f-d:"Exo 2","Onest",-apple-system,system-ui,sans-serif; --f-b:"Onest",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; --f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061417;--fg:#e7f2f2;--muted:#9bb0b3;--faint:#6d8386;--accent:#2bd3c0;--accent-soft:rgba(43,211,192,.12);--card:#0c2226;--card2:#0f292e;--hair:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.5);--good:#34d399;--warn:#fbbf24;--bad:#f87171;--good-soft:rgba(52,211,153,.12);--warn-soft:rgba(251,191,36,.12);--bad-soft:rgba(248,113,113,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#061417;--fg:#e7f2f2;--muted:#9bb0b3;--faint:#6d8386;--accent:#2bd3c0;--accent-soft:rgba(43,211,192,.12);--card:#0c2226;--card2:#0f292e;--hair:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.5);--good:#34d399;--warn:#fbbf24;--bad:#f87171;--good-soft:rgba(52,211,153,.12);--warn-soft:rgba(251,191,36,.12);--bad-soft:rgba(248,113,113,.12);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:radial-gradient(90% 60% at 0% 0%,rgba(43,224,203,.16),transparent 60%),radial-gradient(70% 50% at 100% 30%,rgba(10,143,149,.12),transparent 60%),var(--bg);color:var(--fg);font-family:var(--f-b);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 72px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-d);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.4vw,60px);line-height:1.02;font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-weight:700}
+h3{font-size:17px;font-weight:700}
+.eyebrow{font:600 11.5px/1.2 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{margin:0;color:var(--muted);font-size:16.5px;max-width:68ch}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec-h{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:22px;box-shadow:0 10px 28px -18px var(--shadow);min-width:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.card{padding:18px;border-radius:18px}}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.pill{display:inline-flex;align-items:center;font:600 11.5px/1 var(--f-b);padding:6px 9px;border-radius:999px;background:var(--hair);white-space:nowrap}
+.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.g{background:var(--good-soft);color:var(--good)}.pill.b{background:var(--accent-soft);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair);background:var(--card);color:var(--fg);padding:11px 16px;border-radius:999px;font:600 14px/1 var(--f-b);cursor:pointer;text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+.seg{display:inline-flex;align-self:flex-start;padding:4px;border-radius:999px;background:var(--hair);gap:2px}
+.seg button{border:0;background:none;padding:9px 14px;border-radius:999px;font:600 13px/1 var(--f-b);cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 2px 8px -3px var(--shadow)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+
+/* hero */
+.hero{border-radius:30px;padding:clamp(22px,4vw,44px);color:#e9f6f5;background:radial-gradient(110% 90% at 0% 0%,rgba(43,224,203,.28),transparent 55%),radial-gradient(80% 80% at 100% 100%,rgba(10,143,149,.35),transparent 60%),#05272a;display:flex;flex-direction:column;gap:22px;box-shadow:0 40px 80px -40px rgba(5,39,42,.7);position:relative;overflow:hidden}
+.hero .eyebrow{color:#8fd8d0}
+.hero h1 em{font-style:normal;color:var(--turq)}
+.hero p{margin:0;color:#b6d6d3;font-size:17px;max-width:62ch}
+.hero-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.hero-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hk{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.hk b{display:block;font-family:var(--f-d);font-size:clamp(24px,3vw,32px);font-weight:800;color:#fff;line-height:1.1}
+.hk span{font-size:12.5px;color:#a9cbc8}
+.hk.gold b{color:#f1c45a}
+.from{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:#a9cbc8}
+
+/* seen */
+.seen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.seen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.seen{grid-template-columns:minmax(0,1fr)}}
+.q{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--hair);border-left:4px solid var(--bad)}
+.q b{font-family:var(--f-d);font-size:16px;line-height:1.3}
+.q span{font-size:13px;color:var(--muted)}
+
+/* leaks */
+.leaks{display:flex;flex-direction:column;gap:10px}
+.lk{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 92px;gap:14px;align-items:center}
+.lk .nm{font-size:13.8px;font-weight:600;line-height:1.3}
+.lk .nm span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.lk .tr{height:16px;border-radius:99px;background:var(--hair);overflow:hidden}
+.lk .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--bad),#f27a52);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.lk .tr i.t{background:linear-gradient(90deg,var(--warn),#f2b84b)}
+.lk .v{font:700 14px/1 var(--f-m);text-align:right;white-space:nowrap}
+@media (max-width:640px){.lk{grid-template-columns:minmax(0,1fr) auto}.lk .tr{grid-column:1/-1;grid-row:2}}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px dashed var(--hair)}
+.total b{font-family:var(--f-d);font-size:clamp(30px,4.6vw,46px);font-weight:800;color:var(--bad)}
+details{border-radius:14px;background:var(--card2);border:1px solid var(--hair);padding:12px 16px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+
+/* process table */
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--hair);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:760px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--card2)}
+tr:last-child td{border-bottom:0}
+td.was{color:var(--bad)}td.now{color:var(--good);font-weight:600}
+td.n{white-space:nowrap;font-weight:700;font-family:var(--f-m);font-size:12.5px}
+
+/* payback chart */
+.pb{width:100%}
+.pb text{font-family:var(--f-b)}
+.kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.kpis3{grid-template-columns:minmax(0,1fr)}}
+.kp{padding:14px 16px;border-radius:16px;background:var(--card2);border:1px solid var(--hair)}
+.kp b{display:block;font-family:var(--f-d);font-size:26px;font-weight:800}
+.kp span{font-size:12.5px;color:var(--muted)}
+
+/* package */
+.pkg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.pkg{grid-template-columns:minmax(0,1fr)}}
+.stack{display:flex;flex-direction:column}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.st:last-child{border-bottom:0}
+.st span{color:var(--muted);font-size:12.5px;display:block}
+.st b{font-family:var(--f-m);font-size:13px;white-space:nowrap;align-self:start;padding-top:2px}
+.price{align-self:start;border-radius:26px;padding:26px;color:#eaf6f5;background:radial-gradient(100% 80% at 100% 0%,rgba(43,224,203,.3),transparent 60%),#05272a;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px -30px rgba(5,39,42,.7)}
+.price .old{font:600 16px/1 var(--f-m);color:#86b3ae;text-decoration:line-through}
+.price .now{font-family:var(--f-d);font-size:clamp(40px,6vw,58px);font-weight:800;color:#fff;line-height:1}
+.price .now small{font-size:16px;color:#9fd1cb;font-weight:600}
+.price ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#cfe7e4}
+.price .gold{color:#f1c45a;font-weight:700}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.stages{grid-template-columns:minmax(0,1fr)}}
+.sg{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--hair);position:relative}
+.sg .w{font:700 11px/1 var(--f-m);color:var(--accent)}
+.sg b{font-family:var(--f-d);font-size:22px}
+.sg p{margin:0;font-size:13px;color:var(--muted)}
+.sg .gate{font-size:12.5px;padding:9px 10px;border-radius:10px;background:var(--good-soft);color:var(--fg)}
+.sg .gate em{font-style:normal;font-weight:700;color:var(--good);display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:22px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(201,154,46,.1),transparent 60%),var(--card)}
+.seal{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 11px/1.15 var(--f-d);color:#05272a;background:radial-gradient(circle at 30% 30%,#ffe39a,#c99a2e);box-shadow:0 10px 24px -10px rgba(201,154,46,.8)}
+@media (max-width:560px){.guar{grid-template-columns:minmax(0,1fr)}.seal{width:70px;height:70px}}
+.bonus{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:var(--card);border:1px dashed var(--gold)}
+.bonus b{font-family:var(--f-d);font-size:16px}
+.bonus .v{font:700 12.5px/1 var(--f-m);color:var(--gold)}
+.alt{display:flex;flex-direction:column;gap:10px}
+.obj{display:flex;flex-direction:column;gap:10px}
+.ob{border-radius:16px;background:var(--card);border:1px solid var(--hair);padding:0}
+.ob summary{padding:16px 18px;font-family:var(--f-d);font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.ob summary::-webkit-details-marker{display:none}
+.ob summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+.ob[open] summary::after{content:"−"}
+.ob p{margin:0;padding:0 18px 16px;font-size:14px;color:var(--muted)}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cs{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--hair);text-decoration:none;color:var(--fg)}
+.cs b{font-family:var(--f-d);font-size:24px;color:var(--accent)}
+.cs span{font-size:12.5px;color:var(--muted)}
+.cta{border-radius:30px;padding:clamp(22px,4vw,40px);text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;color:#e9f6f5;background:radial-gradient(100% 100% at 50% 0%,rgba(43,224,203,.3),transparent 60%),#05272a}
+.cta p{margin:0;color:#b6d6d3;max-width:60ch}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:820px;text-align:left}
+@media (max-width:640px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.steps3 div{padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13.5px}
+.steps3 b{display:block;font-family:var(--f-d);color:var(--turq);margin-bottom:2px}
+.fade{animation:fade .5s ease-out both}
+@keyframes fade{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.lk .tr i{transition:none}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Коммерческое предложение · для правления SA GROUP · декабрь 2026</div>
+  <h1>Каждый сум и каждое поручение холдинга — <em>под контролем за 6 месяцев</em></h1>
+  <p>Пульт SA GROUP и 34 AI-агента на Rebar, Geotex и KIG. Первые результаты — через 14 дней. Вложения возвращаются за счёт денег, которые холдинг сейчас теряет: время руководителей, склад, дебиторка, необзвоненная база и цены вслепую.</p>
+  <div class="hero-k">
+    <div class="hk"><b id="hLoss">$287 тыс.</b><span>теряется в год сейчас (оценка по аудиту)</span></div>
+    <div class="hk gold"><b>$118 000</b><span>пакет «AI-холдинг», оплата по результатам</span></div>
+    <div class="hk"><b id="hPay">8 мес</b><span>окупаемость с учётом поэтапного запуска</span></div>
+    <div class="hk"><b>14 дней</b><span>до первого результата — контроля поручений</span></div>
+  </div>
+  <div class="from">AI STRATEG · Юсуфбай и Азим · на основе 5 встреч с командой SA GROUP 07.11–09.12.2026</div>
+</header>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">01 · Что мы увидели на аудите</div><h2>Системы нет — всё держится на людях</h2><p class="lede">Мы провели 5 встреч: с директорами Rebar и Geotex, на заводе Rebar и в офисе SA GROUP. Вот что звучало чаще всего.</p></div>
+  <div class="seen">
+    <div class="q"><b>Цифры собираются со слов директоров</b><span>Единого отчёта нет. Excel, Google Sheets, 1С, своя ERP и десятки Telegram-групп живут отдельно.</span></div>
+    <div class="q"><b>Директор Rebar сам переносит данные</b><span>Excel с завода → Google Sheets → своя ERP. План 5 млрд сум в месяц смотрят «когда нужно».</span></div>
+    <div class="q"><b>Склад Geotex расходится каждый раз</b><span>Инвентаризация раз в 2 месяца — каждый раз расхождение. Закупки в Хорезме и за наличные не попадают в учёт.</span></div>
+    <div class="q"><b>В машину уезжает не тот рулон</b><span>Накладная от руки, ошибки в названии, потом доказываем клиенту, что отправили.</span></div>
+    <div class="q"><b>1 000–10 000+ номеров ни разу не обзванивались</b><span>Оператора не нашли. Цены конкурентов узнают звонками, звонки продавцов не записываются.</span></div>
+    <div class="q"><b>Поручения теряются в группах</b><span>Непонятно, на каком этапе задача. Заменили заведующего складом — ошибки остались: дело в системе.</span></div>
+  </div>
+</section>
+
+<section class="sec card">
+  <div class="sec-h"><div class="eyebrow">02 · Где холдинг теряет деньги</div><h2>Карта утечек: <span id="lossH">$287 тыс.</span> в год</h2><p class="note">Оценка по данным аудита и рыночным ставкам. В первые 14 дней сверяем каждую цифру с вашими данными.</p></div>
+  <div class="seg" role="group" aria-label="Сценарий оценки"><button type="button" data-sc="base" aria-pressed="true">Базовая оценка</button><button type="button" data-sc="cau" aria-pressed="false">Осторожная оценка</button></div>
+  <div class="leaks" id="leaks"></div>
+  <div class="total"><span class="eyebrow">Итого теряется в год</span><b id="lossT"></b></div>
+  <details><summary>Как мы считали — все допущения</summary><ul id="assump"></ul></details>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">03 · Точечно по процессам</div><h2>Что меняется и сколько это даёт</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Процесс</th><th>Сейчас</th><th>После</th><th>Время</th><th>Деньги в год</th><th>Когда</th></tr></thead>
+    <tbody id="proc"></tbody></table></div>
+  <p class="note">Деньги — по выбранной оценке из карты утечек; сумма строк равна итогу карты. Время — часы руководителей и сотрудников в неделю.</p>
+</section>
+
+<section class="sec card">
+  <div class="sec-h"><div class="eyebrow">04 · Окупаемость</div><h2>Вложения возвращаются за счёт закрытых утечек</h2><p class="note">Эффект нарастает по мере запуска этапов: 25% в 1-й месяц, 100% к 6-му. Платежи — по этапам, не сразу.</p></div>
+  <div class="kpis3"><div class="kp"><b id="k1"></b><span>эффект за первые 12 месяцев</span></div><div class="kp"><b id="k2"></b><span>чистый результат за 12 месяцев после оплаты пакета</span></div><div class="kp"><b id="k3"></b><span>месяц, когда эффект перекрывает все платежи</span></div></div>
+  <svg class="pb" id="pb" viewBox="0 0 760 300" role="img" aria-label="Накопленный эффект и платежи по месяцам"></svg>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">05 · Предложение</div><h2>Пакет «AI-холдинг» под ключ</h2><p class="lede">Всё, что нужно, чтобы три завода работали в одной системе: от аудита процессов до пульта основателя и 34 агентов.</p></div>
+  <div class="pkg">
+    <div class="card stack" id="stack"></div>
+    <div class="price">
+      <span class="eyebrow" style="color:#8fd8d0">Стоимость пакета</span>
+      <span class="old">$183 000</span>
+      <span class="now">$118 000<small> · экономия 35%</small></span>
+      <ul><li>Фиксированная цена — без доплат за агентов внутри пакета</li><li>Оплата в 4 этапа, каждый — после измеримого результата</li><li>Система на сервере SA GROUP — ваша собственность</li><li class="gold">Подписание до 31.12.2026 — бонусы на $13 500</li></ul>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px"><div class="hk"><b id="pLoss" style="font-size:22px">$287 тыс.</b><span>утечки в год, которые закрываем</span></div><div class="hk"><b id="pPay" style="font-size:22px">8 мес</b><span>окупаемость; в осторожной оценке — 12</span></div></div>
+      <a class="btn" href="#next" style="align-self:flex-start;background:#2be0cb;color:#05272a;border-color:transparent">Следующий шаг →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">06 · Оплата по результатам</div><h2>Платите, когда видите результат</h2></div>
+  <div class="stages">
+    <div class="sg"><span class="w">СТАРТ · 30%</span><b>$35 400</b><p>Договор и NDA через Didox, доступы только на чтение. За 14 дней — ассистент основателя и контроль поручений.</p><div class="gate"><em>Результат</em>Светофор поручений по всем группам каждое утро</div></div>
+    <div class="sg"><span class="w">6 НЕДЕЛЬ · 25%</span><b>$29 500</b><p>Продажи Rebar: план/факт каждое утро, голосовой обзвон базы, разбор звонков, цены конкурентов.</p><div class="gate"><em>Платим, когда</em>обзвон запущен, план/факт обновляется сам</div></div>
+    <div class="sg"><span class="w">3 МЕСЯЦА · 25%</span><b>$29 500</b><p>Склад и отгрузки Geotex, закупки и наличные, дебиторка, пульт холдинга на живых данных.</p><div class="gate"><em>Платим, когда</em>расхождение склада &lt; 1%, ноль ошибочных отгрузок за месяц</div></div>
+    <div class="sg"><span class="w">6 МЕСЯЦЕВ · 20%</span><b>$23 600</b><p>34 агента на трёх заводах, KIG подключён, стандарты и отчёт для ЕБРР за 1 минуту.</p><div class="gate"><em>Платим, когда</em>пульт холдинга — единственный источник цифр для правления</div></div>
+  </div>
+  <div class="guar">
+    <div class="seal">ГАРАНТИЯ<br>РЕЗУЛЬТАТА</div>
+    <div><h3>Если к концу 3-го месяца пульт не покажет экономию не меньше $35 400 — первого платежа, — мы работаем бесплатно до результата, а следующий платёж переносится.</h3><p class="note" style="margin-top:6px">Метрики экономии согласуем в первые 14 дней и фиксируем в договоре. Первые агенты — на тест-драйве: не подошло — удаляем, вы ничего не должны.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">07 · Бонусы при подписании до 31.12.2026</div><h2>Ещё $13 500 сверху</h2></div>
+  <div class="g3">
+    <div class="bonus"><span class="v">+ $5 000</span><b>Агент кибербезопасности и аудит секретов</b><span class="note">Проверка паролей и доступов, защита от подмены команд агентам, журнал действий, который агент не видит.</span></div>
+    <div class="bonus"><span class="v">+ $4 500</span><b>3 месяца сопровождения сверху</b><span class="note">Итого 9 месяцев поддержки вместо 6: обновления, донастройка, еженедельные контрольные точки.</span></div>
+    <div class="bonus"><span class="v">+ $4 000</span><b>Юрист-агент по договорам</b><span class="note">Проверяет договоры по актуальной базе Lex.uz и предупреждает: «стоп, не подписывайте».</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">08 · Если хочется начать меньше</div><h2>Вход: «Два завода» — $42 000</h2></div>
+  <div class="card alt"><p style="margin:0">Rebar и Geotex: 12 агентов, контроль поручений, пульт v1, обзвон базы и склад Geotex. <b>Вся сумма засчитывается в пакет «AI-холдинг»</b>, если расширяемся в течение 3 месяцев. Гарантия и оплата по этапам — те же.</p></div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">09 · Ответы на вопросы, которые звучали на встречах</div><h2>Что вы спрашивали — и наш ответ</h2></div>
+  <div class="obj">
+    <details class="ob"><summary>Наши данные не уйдут наружу?</summary><p>На старте агенты только читают. Система стоит на сервере SA GROUP, логины только у вас, доступ по ключу. Персональные данные граждан Узбекистана остаются в стране, остальное шифруется. Каждое действие агента пишется в журнал. За 2 месяца у 15 наших клиентов агенты сделали 360 000 действий, 578 опасных остановлены кодом автоматически.</p></details>
+    <details class="ob"><summary>А если сервис подорожает? Есть бесплатные open-source агенты</summary><p>Цена и состав работ фиксируются в договоре. Модель можно сменить без переделки агентов. 60–70% повторяющихся процессов мы переводим в обычный код, поэтому расходы на модели со временем падают. Бесплатные модели слабо держат длинные процессы — покажем сравнение на ваших же данных.</p></details>
+    <details class="ob"><summary>Кто будет вносить данные? Если не внесут — ничего не появится</summary><p>Люди работают как привыкли: фото накладной и сообщение в группу. Агент сам вносит данные, сверяет их между источниками и отмечает в группе, кто не сдал. Директор Rebar перестаёт переносить таблицы вручную.</p></details>
+    <details class="ob"><summary>Прошлый инструмент заглох через неделю. Почему этот не заглохнет?</summary><p>Мы не ставим и уходим: 6 месяцев сопровождения (9 — с бонусом), еженедельные контрольные точки, внедрение сверху вниз, а метрики результата и оплата по этапам — в договоре. Нам выгодно, чтобы система работала.</p></details>
+    <details class="ob"><summary>Директора не захотят работать по-новому</summary><p>Начинаем с того, что облегчает им день: обзвон базы, накладные, автоматические отчёты. Контроль появляется как побочный эффект, а не как надзор.</p></details>
+    <details class="ob"><summary>Кому принадлежат агенты?</summary><p>Всё, что развёрнуто на сервере SA GROUP, и ваши данные — ваша собственность. Ядро агентов передаётся по лицензии для холдинга без права перепродажи. Поддержка — это обновления и развитие; детали фиксируем в договоре об интеллектуальной собственности.</p></details>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">10 · Это уже работает у наших клиентов</div><h2>Кейсы предпринимателей Узбекистана</h2></div>
+  <div class="cases">
+    <a class="cs" href="https://honor-keys.vercel.app/metall.html" target="_blank" rel="noopener"><b>6× КП</b><span>METIKS × MetallStal: один продавец, заказ из Telegram сразу в 1С</span></a>
+    <a class="cs" href="https://honor-keys.vercel.app/distribyutsiya.html" target="_blank" rel="noopener"><b>6 → 1 час</b><span>Дистрибуция: контроль и сверка каждый день, ошибки в 1С найдены</span></a>
+    <a class="cs" href="https://honor-keys.vercel.app/texnogrand.html" target="_blank" rel="noopener"><b>$30 000+/год</b><span>Texno Grand: 20+ AI-систем без программиста</span></a>
+    <a class="cs" href="https://honor-keys.vercel.app/alsage.html" target="_blank" rel="noopener"><b>15 → 4 ч</b><span>ALSAGE PHARM: AI-директор завода, 21 отдел на одном экране</span></a>
+  </div>
+  <p class="note">Посмотреть, как будет выглядеть ваша система: <a href="https://claude.ai/artifact/FuWJFhcVpAjSiQL9knBA7F" target="_blank" rel="noopener">Пульт SA GROUP</a>.</p>
+</section>
+
+<section class="cta" id="next">
+  <div class="eyebrow" style="color:#8fd8d0">Следующий шаг</div>
+  <h2>Старт — через 3 рабочих дня после подписания</h2>
+  <p>Агент уже стоит в ваших рабочих группах с 09.12. Осталось подписать договор — и через 14 дней основатели видят светофор поручений по всем заводам.</p>
+  <div class="steps3"><div><b>1 · Договор и NDA</b>Рамочный договор и договор об интеллектуальной собственности через Didox</div><div><b>2 · Доступы</b>Сервер, 1С и Google Sheets — только чтение, по ключу</div><div><b>3 · 14 дней</b>Метрики экономии согласованы, первые агенты работают</div></div>
+  <p class="note" style="color:#86b3ae">Связь — в общей рабочей группе SA GROUP × AI STRATEG. Предложение действительно до 31.12.2026.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const RATE = 12600, M = v => '$' + Math.round(v / 1000).toLocaleString('ru-RU') + ' тыс.';
+const REB = 5e9 * 12 / RATE, GX = 1.6e9 * 12 / RATE; // Rebar plan 5 bn sum/month (audit); Geotex estimate 1.6 bn
+const L = [
+  {k:'base', n:'Цены вслепую', d:'прайс без цен конкурентов, Rebar + Geotex', b:() => (REB + GX) * .01, c:() => (REB + GX) * .005, a:'1% (осторожно 0,5%) лучшей цены от продаж Rebar (план 5 млрд сум/мес) и Geotex (~1,6 млрд сум/мес)'},
+  {n:'Необзвоненная база Rebar', d:'1 000–10 000+ номеров, с которыми не говорили', b:() => 2000 * .02 * 60e6 / RATE * .3, c:() => 2000 * .01 * 60e6 / RATE * .3, a:'2 000 дозвонов, 2% (осторожно 1%) становятся сделкой, средняя сделка 60 млн сум, маржа 30%'},
+  {n:'Время руководителей', d:'ручной перенос таблиц, Excel, разбор групп', b:() => (8 + 6 + 4 + 4) * 52 * 15 + 6 * 52 * 60, c:() => ((8 + 6 + 4 + 4) * 52 * 15 + 6 * 52 * 60) / 2, a:'директор Rebar 8 ч/нед, проект Geotex 6, продажи Rebar 4, директор Geotex 4 — по $15/ч; член правления 6 ч/нед — по $60/ч', t:1},
+  {n:'Стандарты ISO и ЕБРР', d:'один менеджер вместо трёх, меньше дней консультантов', b:() => 40000, c:() => 25000, a:'наша оценка пакета стандартов: менеджер на холдинг вместо трёх и минус 20–35% дней консультантов'},
+  {n:'Дебиторка вручную', d:'обзвон должников раз в 2 недели', b:() => (REB + GX) / 365 * 10 * .2, c:() => (REB + GX) / 365 * 5 * .2, a:'минус 10 дней (осторожно 5) оборота дебиторки, стоимость денег 20% годовых'},
+  {n:'Найм, который не нужен', d:'оператор обзвона и контролёр склада', b:() => 2 * 15e6 * 12 / RATE, c:() => 15e6 * 12 / RATE, a:'2 ставки по 15 млн сум/мес (осторожно — одна); обе вакансии звучали на встречах', t:1},
+  {n:'Ошибки отгрузки Geotex', d:'не тот рулон, споры, повторная доставка', b:() => 2 * 12 * 8e6 / RATE, c:() => 12 * 8e6 / RATE, a:'2 ошибки в месяц (осторожно 1) по 8 млн сум: перевозка, время, скидки клиенту'},
+  {n:'Склад и закупки Geotex', d:'расхождения, неучтённые закупки и наличные', b:() => GX * .55 * .015, c:() => GX * .55 * .0075, a:'1,5% (осторожно 0,75%) от потока материалов Geotex (55% выручки)'}
+];
+const PROC = [
+  ['Отчёты для правления','собираются со слов директоров, неделями','пульт обновляется сам, бриф в 9:00','−20 ч/нед',2,'14 дней'],
+  ['Поручения в Telegram','теряются, непонятен этап','светофор каждое утро, напоминания по имени','−6 ч/нед у правления',null,'14 дней'],
+  ['Продажи Rebar','план смотрят «когда нужно», звонки не пишутся','план/факт каждое утро, разбор каждого звонка','−4 ч/нед',null,'6 недель'],
+  ['Найм','ищут оператора обзвона и контролёра склада','эту работу делают агенты',null,5,'3 месяца'],
+  ['Холодная база Rebar','никто не звонит','голосовой агент, 40 линий, горячий лид — менеджеру',null,1,'6 недель'],
+  ['Цены рынка','узнают звонками','сводка цен конкурентов каждое утро',null,0,'6 недель'],
+  ['Склад Geotex','расхождение каждые 2 месяца','ежедневная сверка, выдача по QR и фото','−6 ч/нед',7,'3 месяца'],
+  ['Отгрузки Geotex','не тот рулон, накладная от руки','сверка QR с заказом до погрузки',null,6,'3 месяца'],
+  ['Дебиторка','обзвон раз в 2 недели','агент напоминает ежедневно, по риску',null,4,'3 месяца'],
+  ['Стандарты и ЕБРР','сертификаты в папках, отчёт неделю','реестр сертификатов, отчёт за 1 минуту',null,3,'6 месяцев']
+];
+const STACK = [['34 AI-агента на трёх заводах','по $2 000 за агента: продажи, склад, закупки, финансы, качество, цеха',68000],['Пульт холдинга и мини-приложение в Telegram','бортовая панель, рабочее место основателя, 6 директоров',30000],['Аудит и систематизация процессов','6 сквозных процессов, регламенты, единый стандарт данных',18000],['Интеграции','1С, Google Sheets, Telegram, Didox, IP-телефония, QR-склад',16000],['Голосовой агент обзвона','40 параллельных линий, узбекский и русский',12000],['Ассистент стандартов','ISO 9001/14001/45001, ЕБРР, реестр сертификатов',12000],['Контур безопасности','роли, журнал, шифрование, хранение ПД в Узбекистане',10000],['Сопровождение 6 месяцев','обновления, донастройка, еженедельные точки',9000],['Обучение 8 руководителей','программа AI STRATEG для команды холдинга',8000]];
+let sc = 'base';
+function render(){
+  const vals = L.map(l => ({...l, v: sc === 'base' ? l.b() : l.c()})).sort((a, b) => b.v - a.v);
+  const tot = vals.reduce((s, x) => s + x.v, 0), mx = vals[0].v;
+  $('#leaks').innerHTML = vals.map(x => `<div class="lk"><div class="nm">${x.n}<span>${x.d}</span></div><div class="tr"><i class="${x.t ? 't' : ''}" style="width:${x.v / mx * 100}%"></i></div><div class="v">${M(x.v)}</div></div>`).join('');
+  $('#lossT').textContent = M(tot); $('#lossH').textContent = M(tot); $('#hLoss').textContent = M(tot); $('#pLoss').textContent = M(tot);
+  $('#assump').innerHTML = L.map(l => `<li><b>${l.n}:</b> ${l.a}</li>`).join('') + '<li>Курс 12 600 сум за $1. Жёлтые полосы — время людей в деньгах, красные — прямые деньги.</li>';
+  const byName = {}; L.forEach((l, i) => byName[i] = l);
+  $('#proc').innerHTML = PROC.map(p => { const l = p[4] === null ? null : L[p[4]]; const v = l ? (sc === 'base' ? l.b() : l.c()) : 0; return `<tr><td><b>${p[0]}</b></td><td class="was">${p[1]}</td><td class="now">${p[2]}</td><td class="n">${p[3] || '—'}</td><td class="n">${l ? M(v) : 'в строке выше'}</td><td class="n">${p[5]}</td></tr>`; }).join('');
+  // payback
+  const monthly = tot / 12, ramp = m => Math.min(1, .25 + (m - 1) * .15), pay = {1:35400, 2:29500, 4:29500, 7:23600};
+  let cumE = 0, cumP = 0, be = null; const pts = [[0, 0, 0]];
+  for (let m = 1; m <= 12; m++) { cumE += monthly * ramp(m); cumP += pay[m] || 0; pts.push([m, cumE, cumP]); if (be === null && cumE >= 118000) be = m; }
+  $('#k1').textContent = M(cumE); $('#k2').textContent = (cumE - 118000 >= 0 ? '+' : '−') + M(Math.abs(cumE - 118000)); $('#k2').className = cumE >= 118000 ? 'up' : 'dn';
+  $('#k3').textContent = be ? be + '-й месяц' : 'после 12 мес'; $('#hPay').textContent = be ? be + ' мес' : '12+ мес'; $('#pPay').textContent = be ? be + ' мес' : '12+ мес';
+  const W = 760, H = 300, x0 = 56, x1 = 740, y0 = 24, y1 = 250, max = Math.max(cumE, 118000) * 1.1;
+  const X = m => x0 + m / 12 * (x1 - x0), Y = v => y1 - v / max * (y1 - y0);
+  const path = k => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[k]).toFixed(1)).join('');
+  const ticks = [0, .25, .5, .75, 1].map(t => max / 1.1 * t);
+  $('#pb').innerHTML = `${ticks.map(t => `<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--hair)"/><text x="${x0 - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">$${Math.round(t / 1000)}k</text>`).join('')}
+    ${pts.map(p => `<text x="${X(p[0])}" y="${y1 + 18}" text-anchor="middle" font-size="11" fill="var(--muted)">${p[0]}</text>`).join('')}
+    <text x="${x1}" y="${y1 + 36}" text-anchor="end" font-size="11" fill="var(--muted)">месяцы</text>
+    <path d="${path(1)}L${X(12)} ${y1}L${X(0)} ${y1}Z" fill="var(--good)" fill-opacity=".12"/>
+    <path d="${path(1)}" fill="none" stroke="var(--good)" stroke-width="3"/>
+    <path d="${pts.map((p, i) => (i ? 'H' + X(p[0]).toFixed(1) + 'V' : 'M' + X(0) + ' ') + Y(p[2]).toFixed(1)).join('')}" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    ${be ? `<line x1="${X(be)}" x2="${X(be)}" y1="${y0}" y2="${y1}" stroke="var(--accent)" stroke-dasharray="3 4"/><circle cx="${X(be)}" cy="${Y(pts[be][1])}" r="6" fill="var(--accent)"/><text x="${X(be) - 8}" y="${y0 + 12}" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent)">окупилось</text>` : ''}
+    <g font-size="12"><rect x="${x0 + 10}" y="${y0}" width="12" height="4" rx="2" fill="var(--good)" transform="translate(0,4)"/><text x="${x0 + 28}" y="${y0 + 10}" fill="var(--fg)">накопленный эффект</text><rect x="${x0 + 170}" y="${y0 + 4}" width="12" height="4" rx="2" fill="var(--bad)"/><text x="${x0 + 188}" y="${y0 + 10}" fill="var(--fg)">накопленные платежи</text></g>`;
+}
+$('#stack').innerHTML = '<h3 style="margin-bottom:6px">Что входит</h3>' + STACK.map(s => `<div class="st"><div>${s[0]}<span>${s[1]}</span></div><b>$${s[2].toLocaleString('ru-RU')}</b></div>`).join('') + `<div class="st"><div><b style="font-family:var(--f-d);font-size:15px">Если покупать по отдельности</b></div><b>$${STACK.reduce((a, s) => a + s[2], 0).toLocaleString('ru-RU')}</b></div>`;
+document.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { sc = b.dataset.sc; document.querySelectorAll('[data-sc]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+render();
+})();
+</script>
