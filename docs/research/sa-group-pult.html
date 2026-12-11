@@ -559,7 +559,7 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-soft)}
 .stair-ax{display:grid;grid-template-columns:1.5fr 1fr 2fr 2fr 1.5fr;gap:8px;margin-top:10px;font:600 11px/1.3 var(--f-body);color:var(--muted)}
 .stair-ax span{padding-top:8px;border-top:2px solid var(--hair)}
 .stair-ax span:last-child{border-color:var(--accent);color:var(--accent)}
-@media (max-width:1100px){.stair{grid-template-columns:repeat(4,minmax(0,1fr))}.st{min-height:0}.stair-ax{display:none}}
+@media (max-width:1500px){.stair{grid-template-columns:repeat(4,minmax(0,1fr))}.st{min-height:0}.stair-ax{display:none}}
 @media (max-width:560px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gt-ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .gt-wk{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:min(320px,100%);flex:1;max-width:460px}
@@ -576,17 +576,17 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-soft)}
 .gcount{display:flex;gap:16px;font-size:12px;color:var(--muted)}
 .gcount span{display:flex;flex-direction:column;gap:2px}
 .gcount b{font:700 24px/1 var(--f-display);color:var(--fg)}
-.gt{--lw:290px;overflow-x:auto;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--bg);-webkit-overflow-scrolling:touch}
-@media (max-width:600px){.gt{--lw:150px}.gt-l{font-size:11.5px;padding:6px 8px}.diag th:nth-child(2),.diag td:nth-child(2){display:none}}
-.gt-in{position:relative;min-width:calc(var(--lw) + 720px)}
+.gt{--lw:380px;overflow-x:auto;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--bg);-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.gt{--lw:200px}.gt-l{font-size:11.5px;padding:6px 8px}.diag th:nth-child(2),.diag td:nth-child(2){display:none}}
+.gt-in{position:relative;min-width:calc(var(--lw) + 600px)}
 .gt-r{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);border-bottom:1px solid var(--hair)}
 .gt-r[data-gt]{cursor:pointer}
 .gt-r[data-gt]:hover .gt-l,.gt-r[data-gt]:focus-visible .gt-l{color:var(--accent)}
 .gt-r[data-gt]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .gt-l{position:sticky;left:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12.5px;min-width:0;border-right:1px solid var(--hair)}
-.gt-l .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gt-l .pd{flex:none;width:8px;height:8px;border-radius:50%}
-.gt-tr{position:relative;min-height:30px}
+.gt-l .tt{white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+.gt-l .pd{flex:none;align-self:flex-start;margin-top:4px;width:8px;height:8px;border-radius:50%}
+.gt-tr{position:relative;min-height:34px}
 .gt-hd .gt-tr{height:30px}
 .gt-m{position:absolute;top:8px;padding-left:5px;font:600 11px/1 var(--f-mono);color:var(--muted);text-transform:uppercase}
 .gt-grp .gt-l{font-size:13px}
@@ -596,9 +596,9 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-soft)}
 .gt-grp.done .gno{background:var(--good);color:#fff}
 .gt-gate{position:absolute;top:50%;width:11px;height:11px;margin-left:-6px;transform:translateY(-50%) rotate(45deg);background:var(--fg);border-radius:2px}
 .gt-grp.done .gt-gate{background:var(--good)}
-.gt-b{position:absolute;top:9px;height:13px;border-radius:7px;background:linear-gradient(90deg,var(--c) var(--p),color-mix(in srgb,var(--c) 28%,transparent) var(--p));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.gt-b{position:absolute;top:50%;margin-top:-6.5px;height:13px;border-radius:7px;background:linear-gradient(90deg,var(--c) var(--p),color-mix(in srgb,var(--c) 38%,transparent) var(--p));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 75%,transparent)}
 .gt-r.sel .gt-l{color:var(--accent);font-weight:650}
-.gt-r.sel .gt-b{outline:2px solid var(--fg);outline-offset:2px}
+.gt-r.sel .gt-b{outline:2px solid var(--accent);outline-offset:2px}
 .gt-vl{position:absolute;top:0;bottom:0;width:1px;background:var(--hair);pointer-events:none}
 .gt-now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--bad);z-index:1;pointer-events:none}
 .gt-leg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--muted)}
@@ -642,9 +642,169 @@ abbr.term:hover,abbr.term:focus-visible{background:var(--accent-soft)}
 .rt i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--accent)}
 .role .tm{font:600 11px/1 var(--f-mono);color:var(--muted);text-align:right}
 @media (max-width:600px){.role{grid-template-columns:minmax(0,1fr) 70px}.role .rt{grid-column:1 / -1;grid-row:2}}
+.st{cursor:default}
+.st-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.st-b{flex:1;min-width:0;border:1px solid var(--hair);background:var(--glass);color:var(--fg);font:600 11.5px/1 var(--f-body);padding:8px 6px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.st-b.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.st-b:hover{border-color:var(--accent)}
+.vh-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.vh-act .btn{text-decoration:none}
+.gt-pay{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.gt-pay .gt-tr{min-height:40px}
+.gt-pk{position:absolute;top:4px;left:0;height:12px;font:600 9.5px/12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-left:6px;border-left:2px solid var(--accent);white-space:nowrap;overflow:hidden}
+.gt-pk.sup{border-color:var(--faint)}
+.gt-usd{position:absolute;bottom:4px;transform:translateX(-50%);font:700 10.5px/1 var(--f-mono);padding:4px 6px;border-radius:999px;background:var(--fg);color:var(--bg);white-space:nowrap}
+.sx{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.sx-bg{position:absolute;inset:0;background:rgba(8,12,20,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sx-p{position:relative;width:min(980px,100%);max-height:100%;overflow:auto;border-radius:var(--r-xl);padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:16px;background:var(--glass-strong)}
+body.sx-open{overflow:hidden}
+.sx-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.sx-top .seg button{padding:7px 11px;min-width:34px}
+.sx-h{display:flex;gap:14px;align-items:flex-start}
+.sx-h h2{font-size:clamp(20px,3vw,28px);margin:4px 0}
+.sx-no{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--fg);color:var(--bg);font:800 22px/1 var(--f-display)}
+.sx-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sx-k > div{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-md);background:var(--glass);border:1px solid var(--hair);font-size:13px}
+@media (max-width:700px){.sx-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sx-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.sx-g{grid-template-columns:minmax(0,1fr)}}
+.sx-p h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sx-ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.sx-steps{display:flex;flex-direction:column;gap:6px}
+.sx-s{display:flex;gap:10px;font-size:13.5px;align-items:flex-start}
+.sx-s > span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 11px/1 var(--f-mono)}
+.sx-s em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.sx-chk{display:flex;flex-direction:column;gap:2px}
+.sx-chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--hair);font-size:13.5px;cursor:pointer}
+.sx-chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.sx-chk input:checked + span{color:var(--muted);text-decoration:line-through}
+.sx-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.sx-ul.n{color:var(--muted)}
+.sx-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+@media (max-width:700px){.sx-tasks{grid-template-columns:minmax(0,1fr)}}
+.sx-tasks > div{display:flex;gap:8px;align-items:baseline;font-size:13px;padding:5px 0;border-bottom:1px solid var(--hair)}
+.sx-tasks i{flex:none;width:7px;height:7px;border-radius:50%;transform:translateY(-1px)}
+.sx-tasks span{flex:1;min-width:0}
+.sx-tasks em{font-style:normal;font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+.sx-foot{display:flex;justify-content:space-between;gap:10px}
+.sx-all tr[data-sxgo]{cursor:pointer}
+.sx-all tr[data-sxgo]:hover td{background:var(--accent-soft)}
+.sx-all td:nth-child(3){font-size:12.5px;color:var(--muted);min-width:260px}
+.sx-all td:nth-child(4){color:var(--muted);text-decoration:line-through;white-space:nowrap}
+.sx-all td:nth-child(5){white-space:nowrap}
+.sx-all tr.tot td{border-top:2px solid var(--hair)}
+.sx-pay{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sx-pay .card{display:flex;flex-direction:column;gap:4px;padding:12px}
+.sx-pay b{font:700 18px/1.1 var(--f-display)}
+@media (max-width:900px){.sx-pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* cjm + ejm */
+.jm-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.jm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.jm-leg span{display:inline-flex;align-items:center;gap:6px}
+.jm-leg i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.jm-leg i.f{background:var(--glass-strong);border:1px solid var(--fg)}
+.jm-leg i.h{border:1px dashed var(--muted)}
+.jm-leg i.ln{height:2px;border-radius:0}
+.jm-leg i.ln.a{background:var(--bad)}
+.jm-leg i.ln.b{background:var(--good)}
+.jm-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jm-sum > div{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-md);background:var(--glass-strong);border:1px solid var(--hair);font-size:13.5px}
+@media (max-width:700px){.jm-sum{grid-template-columns:minmax(0,1fr)}}
+.jw{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--hair);background:var(--glass-strong);-webkit-overflow-scrolling:touch}
+.jm{display:grid;grid-template-columns:118px repeat(var(--n),minmax(168px,1fr));min-width:calc(118px + var(--n) * 168px)}
+.jm > div{padding:10px 11px;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);font-size:12.5px;line-height:1.4;min-width:0}
+.jl{position:sticky;left:0;z-index:2;background:var(--bg);font:600 10.5px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jh{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.jh b{font-family:var(--f-display);font-size:14.5px}
+.jno{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;color:#fff;font:700 11px/1 var(--f-mono)}
+.jsrc{font:600 10.5px/1.2 var(--f-mono);color:var(--muted)}
+.jh.hyp .jsrc{color:var(--warn)}
+.jc.hyp{background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--fg) 3%,transparent) 8px 9px)}
+.jc.pain{color:var(--fg)}
+.jc.fix{background:color-mix(in srgb,var(--good) 6%,transparent)}
+.jc.m{font-weight:600}
+.jh.mot,.jc.mot{background-color:color-mix(in srgb,var(--bad) 6%,transparent)}
+.jemo{position:relative;height:120px;padding:0!important}
+.jemo svg{position:absolute;inset:0;width:100%;height:100%}
+.jd{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--bg)}
+.jd.a{background:var(--bad)}
+.jd.b{background:var(--good)}
+.jemo-l{position:absolute;left:6px;font:600 10px/1 var(--f-mono);color:var(--faint);text-transform:uppercase}
+.jemo-l.t{top:6px}
+.jemo-l.b2{bottom:6px}
+.jag{display:block;margin-top:8px;border:1px solid var(--hair);background:var(--glass);border-radius:999px;padding:5px 9px;font:600 11px/1.2 var(--f-body);color:var(--accent);cursor:pointer;text-align:left}
+.jm-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* concept */
+.ring{position:relative;width:min(100%,520px);aspect-ratio:1;margin:6px auto 0}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring-run{animation:ringrun 40s linear infinite;transform-origin:50% 50%}
+@keyframes ringrun{to{transform:rotate(360deg)}}
+.ring-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;width:40%}
+.ring-c b{font:700 18px/1.2 var(--f-display)}
+.ring-n{position:absolute;transform:translate(-50%,-50%);width:128px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:9px 8px;border-radius:16px;background:var(--glass-strong);border:1px solid var(--hair);box-shadow:0 8px 22px -14px var(--shadow)}
+.ring-n span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 10.5px/1 var(--f-mono)}
+.ring-n b{font-size:13px}
+.ring-n em{font-style:normal;font-size:11px;color:var(--muted);line-height:1.25}
+.ring-n:last-of-type{border-color:var(--accent)}
+.ring-list{display:none;margin:0;padding:0;list-style:none;flex-direction:column;gap:6px;font-size:13.5px}
+.ring-list li{display:flex;gap:8px;align-items:baseline}
+.ring-list span{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 10.5px/1 var(--f-mono)}
+@media (max-width:1180px) and (min-width:961px),(max-width:620px){.ring{display:none}.ring-list{display:flex}}
+.layers{display:flex;flex-direction:column;gap:8px}
+.lay{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:var(--r-md);background:var(--glass-strong);border:1px solid var(--hair)}
+.lay b{font:700 16px/1.2 var(--f-display)}
+.lay p{margin:0;font-size:13px;color:var(--muted)}
+.lay.base{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--glass-strong))}
+.cblk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.cblk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cblk{grid-template-columns:minmax(0,1fr)}}
+.cb{display:flex;flex-direction:column;gap:12px}
+.cb-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.cb-h .no{font:700 11px/1 var(--f-mono);color:var(--accent)}
+.cb-h h3{font-size:17px;flex:1}
+.cb-sc{display:flex;gap:8px;flex-wrap:wrap;font:600 11px/1 var(--f-mono);color:var(--muted);width:100%}
+.cb-sc span:not(.note){padding:5px 8px;border-radius:999px;background:var(--hair)}
+.cb-r{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.cb-t{display:flex;flex-wrap:wrap;gap:5px}
+.cb-t > span{font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--hair);background:var(--glass)}
+.cb-a{font:600 12px/1 var(--f-body);padding:6px 9px;border-radius:999px;border:1px solid transparent;background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.cb-v{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.cb-v .btn{padding:8px 12px;font-size:12.5px}
+.chain{display:flex;flex-direction:column;gap:8px}
+.ch-t{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ch-s{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.ch-n{flex:1 1 140px;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-md);background:var(--glass-strong);border:1px solid var(--hair);font-size:12.5px;line-height:1.35}
+.ch-n span{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 10.5px/1 var(--f-mono)}
+.ch-n:last-child{border-color:var(--accent)}
+.ch-a{align-self:center;font-style:normal;color:var(--faint)}
+@media (max-width:760px){.ch-a{display:none}.ch-n{flex-basis:100%}}
+.read4{display:flex;gap:8px;align-items:stretch}
+.rd{flex:1;display:flex;flex-direction:column;gap:6px}
+.rd .no{font:800 22px/1 var(--f-display);color:var(--faint)}
+.rd b{font:700 16px/1.2 var(--f-display)}
+.rd p{margin:0;font-size:12.5px;color:var(--muted)}
+.rd-a{align-self:center;font-style:normal;color:var(--faint)}
+@media (max-width:900px){.read4{flex-direction:column}.rd-a{display:none}}
+
+/* calm Apple Liquid Glass: one accent, no rainbow */
+:root:not([data-skin="sa"]){
+  --a1:#0a7cff; --a2:#6b7a8f; --a3:#2f3b4c; --a4:#0a7cff; --a5:#5aa9ff; --a6:#8593a6; --a7:#0a7cff;
+  --blob1:#cfdcf0; --blob2:#e7ebf2; --blob3:#d9e4f3; --blob4:#e2e7ef;
+  --bg:#eef1f6;
+}
+@media (prefers-color-scheme:dark){:root:not([data-skin="sa"]):not([data-theme="light"]){
+  --a1:#3d9bff; --a2:#8b97a8; --a3:#c4ccd8; --a4:#3d9bff; --a5:#7cc0ff; --a6:#6e7a8a; --a7:#3d9bff;
+  --blob1:#16243b; --blob2:#1b1f27; --blob3:#142033; --blob4:#1d2129; --bg:#07090d}}
+:root:not([data-skin="sa"])[data-theme="dark"]{
+  --a1:#3d9bff; --a2:#8b97a8; --a3:#c4ccd8; --a4:#3d9bff; --a5:#7cc0ff; --a6:#6e7a8a; --a7:#3d9bff;
+  --blob1:#16243b; --blob2:#1b1f27; --blob3:#142033; --blob4:#1d2129; --bg:#07090d}
+:root:not([data-skin="sa"]) .scene span{opacity:.55}
+:root:not([data-skin="sa"]) .nav .ic{background:var(--glass-strong);color:var(--muted);box-shadow:inset 0 0 0 1px var(--hair)}
+:root:not([data-skin="sa"]) .nav[aria-current="page"] .ic{background:var(--accent);color:#fff;box-shadow:none}
+:root:not([data-skin="sa"]) .jno{background:var(--fg)!important;color:var(--bg)}
 </style>
 
-<script>try{document.documentElement.dataset.skin=localStorage.getItem("sa-skin")||"sa"}catch(e){document.documentElement.dataset.skin="sa"}</script>
+<script>try{document.documentElement.dataset.skin=localStorage.getItem("sa-skin2")||"glass"}catch(e){document.documentElement.dataset.skin="glass"}</script>
 <div class="scene" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
 
 <div class="app" lang="ru">
@@ -690,24 +850,26 @@ const AG = {}; DEPT.forEach(d => d.agents.forEach(a => AG[a[0]] = {id:a[0], n:a[
 /* ---------- views registry ---------- */
 const VIEWS = [
   {id:'tour', n:'Экскурсия', ic:'★', c:'var(--a4)', g:'Старт'},
+  {id:'concept', n:'Как устроена система', ic:'◇', c:'var(--a1)', g:'Старт'},
   {id:'holding', n:'Холдинг', ic:'◆', c:'var(--a7)', g:'Старт'},
-  {id:'audit', n:'Аудит: как есть', ic:'!', c:'var(--a3)', g:'Старт', ct:'20'},
-  {id:'cockpit', n:'Бортовая панель', ic:'◉', c:'var(--a1)', g:'Верх: управление'},
-  {id:'founder', n:'Основатель', ic:'◎', c:'var(--a1)', g:'Верх: управление', ct:'5'},
-  {id:'top', n:'Топ-менеджмент', ic:'▲', c:'var(--a2)', g:'Верх: управление', ct:'6'},
-  {id:'geotex', n:'Завод Geotex', ic:'G', c:'var(--a5)', g:'Низ: завод и отделы'},
-  {id:'rebar', n:'Завод Rebar', ic:'R', c:'var(--a3)', g:'Низ: завод и отделы'},
-  {id:'kig', n:'Завод KIG', ic:'K', c:'var(--a4)', g:'Низ: завод и отделы'},
-  {id:'sales', n:'Продажи и тендеры', ic:'₽', c:'var(--a4)', g:'Низ: завод и отделы', ct:'72'},
-  {id:'supply', n:'Снабжение и склад', ic:'S', c:'var(--a1)', g:'Низ: завод и отделы'},
-  {id:'finance', n:'Финансы', ic:'F', c:'var(--a5)', g:'Низ: завод и отделы'},
-  {id:'agents', n:'AI-оргструктура', ic:'AI', c:'var(--a6)', g:'Связка', ct:'34'},
-  {id:'system', n:'Систематизация', ic:'▦', c:'var(--a3)', g:'Связка'},
-  {id:'plan', n:'План перехода · Гант', ic:'≡', c:'var(--a6)', g:'Связка', ct:'52'},
-  {id:'standards', n:'Стандарты', ic:'✓', c:'var(--a6)', g:'Связка'},
-  {id:'road', n:'Этапы внедрения', ic:'→', c:'var(--a7)', g:'Связка'},
-  {id:'money', n:'Экономика', ic:'$', c:'var(--a5)', g:'Итог'},
-  {id:'world', n:'Мировой опыт', ic:'◍', c:'var(--a2)', g:'Итог'}
+  {id:'audit', n:'Аудит: как есть', ic:'!', c:'var(--a3)', g:'Точка A', ct:'20'},
+  {id:'cjm', n:'CJM и EJM', ic:'↝', c:'var(--a2)', g:'Точка A'},
+  {id:'plan', n:'План перехода · Гант', ic:'≡', c:'var(--a6)', g:'Переход', ct:'8'},
+  {id:'system', n:'Систематизация', ic:'▦', c:'var(--a3)', g:'Переход'},
+  {id:'standards', n:'Стандарты', ic:'✓', c:'var(--a6)', g:'Переход'},
+  {id:'road', n:'Этапы AI', ic:'→', c:'var(--a7)', g:'Переход'},
+  {id:'cockpit', n:'Бортовая панель', ic:'◉', c:'var(--a1)', g:'Точка B: пульт'},
+  {id:'founder', n:'Основатель', ic:'◎', c:'var(--a1)', g:'Точка B: пульт', ct:'5'},
+  {id:'top', n:'Топ-менеджмент', ic:'▲', c:'var(--a2)', g:'Точка B: пульт', ct:'6'},
+  {id:'geotex', n:'Завод Geotex', ic:'G', c:'var(--a5)', g:'Заводы и отделы'},
+  {id:'rebar', n:'Завод Rebar', ic:'R', c:'var(--a3)', g:'Заводы и отделы'},
+  {id:'kig', n:'Завод KIG', ic:'K', c:'var(--a4)', g:'Заводы и отделы'},
+  {id:'sales', n:'Продажи и тендеры', ic:'₽', c:'var(--a4)', g:'Заводы и отделы', ct:'72'},
+  {id:'supply', n:'Снабжение и склад', ic:'S', c:'var(--a1)', g:'Заводы и отделы'},
+  {id:'finance', n:'Финансы', ic:'F', c:'var(--a5)', g:'Заводы и отделы'},
+  {id:'agents', n:'AI-оргструктура', ic:'AI', c:'var(--a6)', g:'Заводы и отделы', ct:'34'},
+  {id:'money', n:'Экономика', ic:'$', c:'var(--a5)', g:'Деньги'},
+  {id:'world', n:'Мировой опыт', ic:'◍', c:'var(--a2)', g:'Деньги'}
 ];
 let lastG = '';
 $('#navList').innerHTML = VIEWS.map(v => { const g = v.g !== lastG ? `<div class="grp">${v.g}</div>` : ''; lastG = v.g;
@@ -1469,61 +1631,143 @@ document.getElementById('v-system').insertAdjacentHTML('beforeend', `<div class=
   <div class="card sysb"><span class="no">ВЫХОД</span><h3>Данные принадлежат холдингу</h3><p>Все данные и настройки можно выгрузить. Нет зависимости от одного подрядчика.</p></div>
 </div></div>`);
 
+/* ---------- SCOPE of work by step (shared: pult + offer) ---------- */
+/* value — доля в ценности пакета $183 000; price — доля в цене $118 000 (тот же коэффициент 0,645) */
+const SCOPE = [
+  {n:'Диагностика и карты пути', w:'нед 1–3', value:5000, price:3200, pay:0,
+   goal:'Понять точку A по цифрам и договориться о точке B, под которую работаем.',
+   q:['Какие 3 цифры основатели хотят видеть каждое утро?','Где рождаются данные: 1С, Excel, Google Sheets, Telegram, бумага?','Кто решает по скидкам, закупкам и отсрочкам и сколько ждут ответа?','Сколько стоит одна ошибка отгрузки и одна потерянная заявка?','Что уже внедряли и почему заглохло?','Какие данные нельзя выносить за периметр?','Откуда пришли последние 30 клиентов Rebar и Geotex?'],
+   steps:[['Интервью: основатели, член правления, директора Rebar и Geotex','AI STRATEG'],['Диагностика 100 баллов по 6 блокам на каждом заводе','вместе'],['Карта потоков данных «как есть»','AI STRATEG'],['CJM Rebar и Geotex: 5–7 интервью с клиентами, записи звонков','AI STRATEG'],['EJM: анонимный опрос сотрудников, 3 интервью с ушедшими','AI STRATEG + HR'],['NDA и доступы только на чтение','SA GROUP'],['Документ «точка A → точка B», подпись основателей','основатели']],
+   check:['Счёт диагностики посчитан по обоим заводам','20 точек потерь подтверждены цифрами','Гипотезы CJM и EJM проверены или сняты','Метрики экономии для гарантии внесены в договор','Доступы выданы, журнал доступа ведётся','Цель B подписана основателями'],
+   out:['Отчёт диагностики 100 баллов × 2 завода','Карта потоков данных','CJM Rebar, CJM Geotex, EJM','Метрики экономии для гарантии','Документ «точка A → точка B»'],
+   need:['2 часа основателей','По 1,5 часа с каждым директором','Контакты 10 клиентов для интервью','Доступ на чтение к 1С, Sheets и группам'],
+   pkg:'Аудит и систематизация'},
+  {n:'Каркас управления', w:'нед 1–6', value:7000, price:4500, pay:0,
+   goal:'У каждой задачи и каждого результата один хозяин. Основатель перестаёт быть диспетчером.',
+   q:['Кто кому подчиняется сейчас и как должно быть?','Какой измеримый результат (ЦКП) у каждой должности?','Где одна задача висит на двух людях?','Что директор решает без основателя и в каком лимите?','Кто отвечает за склад и закупки в Хорезме?','Какие поручения теряются чаще всего?'],
+   steps:[['Ассистент основателя и контроль поручений во всех группах — за 14 дней','AI STRATEG'],['Оргсхема холдинга и двух заводов «сейчас / цель»','AI STRATEG + член правления'],['ЦКП каждой должности','вместе с директорами'],['Должностные: пункты с баллами, сумма 100','AI STRATEG + HR'],['Матрица полномочий: скидки, закупки, отсрочки, тендеры, выпуск партии','основатели'],['Правило «одна задача — один ответственный»','член правления']],
+   check:['Светофор поручений приходит каждое утро в 9:00','Оргсхема утверждена и есть в пульте','У каждой должности есть ЦКП','Должностные подписаны сотрудниками','Матрица полномочий подписана основателями','Нет задач с двумя ответственными'],
+   out:['Ассистент основателя и контроль поручений','Оргсхема «сейчас / цель»','ЦКП и должностные с баллами','Матрица полномочий'],
+   need:['Список сотрудников с должностями','Решения основателей по лимитам','Добавить агента в рабочие группы'],
+   pkg:'Аудит и систематизация · обучение'},
+  {n:'Процессы и регламенты', w:'нед 3–10', value:9000, price:5800, pay:1,
+   goal:'Каждый процесс описан по шагам, проверен технологом и выучен людьми.',
+   q:['Какие шаги проходит заказ от звонка до оплаты?','Где документ живёт в телефоне, а не в системе?','Что делаем при отключении света или нехватке сырья?','Кто проверяет рулон перед погрузкой?','Как сейчас отбирают тендеры?','Какие ошибки повторяются каждый месяц?'],
+   steps:[['Rebar: «заявка → КП → договор → оплата → отгрузка»','AI STRATEG + директор Rebar'],['Geotex: «закупка → приход → склад → выпуск → отгрузка»','AI STRATEG + директор Geotex'],['«Тендер → контракт»','тендер-менеджер'],['Регламент погрузки: QR рулона ↔ заказ','склад Geotex'],['Форс-мажоры: свет, сырьё, поломка — кто что делает','технологи'],['Проверка технологом и обучение по чек-листам','вместе']],
+   check:['5 процессов в схемах по отделам','У каждого шага есть срок, документ и система','Технолог подписал каждый регламент','Люди сдали чек-лист по своему процессу','Цифры по шагам процесса выводятся в пульт'],
+   out:['5 схем процессов','Регламенты и план на форс-мажоры','Чек-листы для аттестации'],
+   need:['Владелец процесса — 2 часа в неделю','Технолог на проверку регламентов'],
+   pkg:'Аудит и систематизация · обучение'},
+  {n:'Единые базы и интеграции', w:'нед 2–12', value:26000, price:16800, pay:2,
+   goal:'Чего нет в системе — того не было. Все цифры из одного места.',
+   q:['Сколько номеров в базе Rebar и когда с ними говорили?','Как ведут долги и кто их видит?','Сколько кодов товара у Geotex и Rebar?','Как фиксируется закупка за наличные?','Где остаются клиенты, если продавец уходит?'],
+   steps:[['Единая номенклатура и справочник клиентов','бухгалтерия + AI STRATEG'],['База клиентов Rebar: чистка, статусы, причины отказа','РОП Rebar + агент'],['База оплат и должников','бухгалтерия'],['Склад Geotex на QR: приход, выдача, списание','склад'],['Закупки и наличные — через фото чека','закупщик + кассир'],['Интеграции: 1С, Sheets, Telegram, Didox, IP-телефония','AI STRATEG'],['Защита: роли, шифрование, журнал действий','AI STRATEG'],['Корпоративные аккаунты и SIM','HR']],
+   check:['100% приходов, отгрузок и оплат в системе','Расхождение склада < 1%','У каждого номера базы есть статус','Должники видны каждое утро','Права доступа настроены по ролям','Excel и группы больше не источник цифр'],
+   out:['Единые справочники','Базы клиентов, оплат, склада и сотрудников','Интеграции с 1С, Sheets, Telegram, Didox, телефонией','Защита данных и журнал действий'],
+   need:['Выгрузки из 1С и Sheets','QR-принтер и телефоны на складе','Решение основателей: «нет в системе — не было»'],
+   pkg:'Интеграции · безопасность'},
+  {n:'Цифры и ритм', w:'нед 2–16', value:10000, price:6400, pay:2,
+   goal:'План разложен до дня, факт приходит сам. На отчётах говорят «по плану / отстаём / опережаем».',
+   q:['Какой план на год и как он делится по месяцам?','Сколько стоит тонна и квадратный метр по маркам?','Где точка безубыточности каждого завода?','Как сейчас считают премию?','Какие встречи есть и что на них решают?'],
+   steps:[['ССП Rebar и Geotex: год → месяц → неделя → день','финансы + AI STRATEG'],['Веса отделов и KPI: % плана → премия','директора + HR'],['Cash flow план/факт и платёжный календарь на 8 недель','финдиректор'],['Себестоимость по марке и диаметру, точка безубыточности','финансы + технологи'],['Ритм: планёрка 15 мин, отчёт по понедельникам, ССП раз в месяц','член правления']],
+   check:['План/факт обновляется каждый день без ручного ввода','Каждый продавец видит свой план на день','KPI и премия считаются из системы','Отчёт по понедельникам приходит сам','Себестоимость посчитана по всем маркам'],
+   out:['ССП по двум заводам','Дерево KPI и схема премий','Cash flow и платёжный календарь','Себестоимость и точка безубыточности','Регламент встреч'],
+   need:['План продаж и бюджет на 2027','Данные о затратах'],
+   pkg:'Пульт холдинга (часть)'},
+  {n:'AI на процессах', w:'нед 3–22', value:65000, price:41900, pay:3,
+   goal:'Рутину делают агенты, люди утверждают и продают.',
+   q:['Какие действия повторяются каждый день?','Где ответ клиенту ждёт дольше часа?','Какие отчёты собирают вручную?','Кто утверждает решения агентов?'],
+   steps:[['Rebar: цены рынка, разбор звонков, AI-менеджер — к 6-й неделе','AI STRATEG'],['Голосовой агент: обзвон холодной базы, 40 линий','AI STRATEG'],['Geotex: складской бот и сверка отгрузки','AI STRATEG'],['Финансы: казначей, дебиторка, AI-бухгалтер','AI STRATEG'],['Пульт v1 и мини-приложение в Telegram','AI STRATEG'],['Онбординг 7 ролей за 9 шагов','AI STRATEG + руководители'],['Тест-драйв: что не подошло — убираем','вместе']],
+   check:['Обзвон запущен, горячие лиды приходят продавцам','Каждый звонок записан и оценён','Ноль ошибочных отгрузок за месяц','Закрытие месяца — 3 дня','Пульт v1 — источник цифр для правления','7 ролей сдали аттестацию'],
+   out:['20 агентов: продажи, склад, финансы, контроль','Голосовой агент обзвона','Пульт v1 и Telegram mini app','Уроки и чек-листы для 7 ролей'],
+   need:['Подписка на языковую модель (~$100–200 в месяц)','Ответственный за утверждение решений агентов'],
+   pkg:'20 агентов · голосовой агент · пульт (часть) · обучение'},
+  {n:'Цех, KIG и стандарты', w:'нед 14–26', value:42000, price:27100, pay:3,
+   goal:'Каждая смена, простой и партия видны в цифрах. Все три завода в одном пульте.',
+   q:['Как сейчас фиксируют простои и их причины?','Какие параметры линии критичны для качества?','Где ведут лабораторный журнал?','Что требуют ЕБРР и Knauf по стандартам?','Какие данные KIG уже есть в цифре?'],
+   steps:[['Учёт смен и справочник причин простоев','начальники цехов'],['Датчики и камеры на линиях','главный механик + AI STRATEG'],['Vision полотна и стержня, SPC','лаборатория'],['Агент режимов печи, паспорт партии','технолог Rebar'],['Подключение KIG к пульту','AI STRATEG'],['Ассистент стандартов: ISO, ЕБРР','AI STRATEG + качество']],
+   check:['OEE видно по каждой смене','Каждая партия с паспортом и QR','Брак < 2%','KIG в пульте','Отчёт для ЕБРР собирается за 1 минуту','Все 34 агента работают'],
+   out:['14 агентов цеха и качества','Паспорт партии','Ассистент стандартов','KIG в общем пульте'],
+   need:['Камеры и датчики — по отдельной смете','Доступ к контроллерам линий'],
+   pkg:'14 агентов · ассистент стандартов · обучение'},
+  {n:'Полная автоматизация', w:'нед 27–52', value:19000, price:12300, pay:4,
+   goal:'Основатель управляет холдингом с пульта за 20 минут утром.',
+   q:['Какие решения основатели ещё принимают по звонку?','Где план продаж и производства расходится?','Какие поломки повторяются?'],
+   steps:[['Сопровождение 6 месяцев: настройка и новые сценарии','AI STRATEG'],['Предиктивный ТО по накопленной истории','главный механик'],['S&OP раз в месяц','основатели + директора'],['Пульт v2: бортовая панель холдинга','AI STRATEG'],['Итоговая диагностика → 90+ баллов','вместе']],
+   check:['Диагностика 90+ на обоих заводах','Цифры собираются без людей','S&OP проходит каждый месяц','Ремонт планируется до поломки'],
+   out:['Пульт v2','Предиктивный ТО','Цикл S&OP','Отчёт итоговой диагностики'],
+   need:['Ежемесячная встреча S&OP'],
+   pkg:'Пульт (часть) · сопровождение 6 месяцев'}
+];
+const SPAY = [
+  {w:0, t:'Старт · 30%', v:35400, g:'Договор, NDA, доступы. За 14 дней — ассистент основателя и контроль поручений'},
+  {w:6, t:'6 недель · 25%', v:29500, g:'Обзвон Rebar запущен, план/факт обновляется сам'},
+  {w:13, t:'3 месяца · 25%', v:29500, g:'Склад Geotex: расхождение < 1%, ноль ошибочных отгрузок за месяц'},
+  {w:26, t:'6 месяцев · 20%', v:23600, g:'34 агента и KIG в пульте, пульт — единственный источник цифр'},
+  {w:52, t:'Сопровождение', v:0, g:'Входит в пакет: 6 месяцев, +3 месяца бонусом при подписании до 31.12'}
+];
+
 /* ---------- PLAN: staged transition + Gantt ---------- */
 const STEPS = [
-  {n:'Диагностика', s:1, g:2, lv:'1 → 2', w:'Счёт 100 баллов по 6 блокам, карта «точка A → точка B»', gate:'Счёт и цель B подписаны основателями'},
-  {n:'Каркас управления', s:2, g:7, lv:'2', w:'Оргсхема «сейчас / цель», ЦКП должностей, должностные с баллами, матрица полномочий', gate:'Оргсхема, должностные и полномочия утверждены'},
-  {n:'Процессы', s:5, g:12, lv:'3', w:'5 сквозных процессов по шагам и отделам, проверены технологом, люди обучены', gate:'Люди сдали чек-лист по своему процессу'},
-  {n:'Единые базы', s:6, g:16, lv:'3', w:'Клиенты, оплаты, склад на QR, номенклатура, сотрудники — в одной системе', gate:'100% приходов, отгрузок и оплат — в системе'},
-  {n:'Цифры и ритм', s:9, g:20, lv:'4', w:'ССП «год → месяц → неделя → день», KPI, cash flow, себестоимость, отчёт по понедельникам', gate:'План/факт обновляется каждый день сам'},
-  {n:'AI на процессах', s:7, g:31, lv:'4 → 5', w:'Агенты продаж, склада, денег и контроля; онбординг 7 ролей за 9 шагов', gate:'Агенты ведут рутину, 7 ролей аттестованы'},
-  {n:'Цех в цифре', s:18, g:40, lv:'5', w:'Учёт смен, причины простоев, датчики, OEE, Vision, паспорт партии', gate:'OEE по каждой смене, брак < 2%'},
-  {n:'Полная автоматизация', s:36, g:52, lv:'5', w:'Предиктивный ТО, S&OP, бортовая панель холдинга', gate:'Диагностика 90+, основатель управляет с пульта'}
+  {n:'Диагностика', s:1, g:3, lv:'1 → 2', w:'Счёт 100 баллов по 6 блокам, CJM и EJM, карта «точка A → точка B»', gate:'Счёт и цель B подписаны основателями'},
+  {n:'Каркас управления', s:1, g:6, lv:'2', w:'Контроль поручений за 14 дней, оргсхема «сейчас / цель», ЦКП, должностные, полномочия', gate:'Оргсхема, должностные и полномочия утверждены'},
+  {n:'Процессы', s:3, g:10, lv:'3', w:'5 сквозных процессов по шагам и отделам, проверены технологом, люди обучены', gate:'Люди сдали чек-лист по своему процессу'},
+  {n:'Единые базы', s:2, g:12, lv:'3', w:'Клиенты, оплаты, склад на QR, номенклатура, интеграции и защита данных', gate:'100% приходов, отгрузок и оплат — в системе'},
+  {n:'Цифры и ритм', s:2, g:16, lv:'4', w:'ССП «год → месяц → неделя → день», KPI, cash flow, себестоимость, отчёт по понедельникам', gate:'План/факт обновляется каждый день сам'},
+  {n:'AI на процессах', s:3, g:22, lv:'4 → 5', w:'20 агентов продаж, склада, денег и контроля; голосовой обзвон; онбординг 7 ролей', gate:'Агенты ведут рутину, 7 ролей аттестованы'},
+  {n:'Цех, KIG, стандарты', s:14, g:26, lv:'5', w:'Учёт смен, датчики, OEE, Vision, паспорт партии, KIG и стандарты ЕБРР', gate:'Все 34 агента работают, KIG в пульте'},
+  {n:'Полная автоматизация', s:27, g:52, lv:'5', w:'Сопровождение, предиктивный ТО, S&OP, бортовая панель холдинга', gate:'Диагностика 90+, основатель управляет с пульта'}
 ];
 /* [step, plant, task, startWeek, weeks, owner, result, pains[], agent] */
 const GTASK = [
   [0,'HO','Диагностика 100 баллов по 6 блокам, оба завода',1,2,'AI STRATEG + член правления','Счёт «как есть» и цель B на 12 месяцев',[16],''],
-  [0,'HO','Карта «точка A → точка B», подпись основателей',2,1,'Основатели','Что именно меняется к декабрю 2027',[],''],
-  [0,'HO','Доступы только на чтение: 1С, Sheets, Excel, группы',1,2,'IT + AI STRATEG','Агент видит данные и ничего не меняет',[19],'acc'],
+  [0,'HO','CJM Rebar и Geotex, EJM: интервью с клиентами и сотрудниками',1,3,'AI STRATEG','Где теряем клиентов и людей — по этапам',[],''],
+  [0,'HO','Доступы только на чтение и NDA',1,1,'IT + AI STRATEG','Агент видит данные и ничего не меняет',[19],'acc'],
+  [0,'HO','Карта «точка A → точка B», подпись основателей',2,2,'Основатели','Что именно меняется к июлю и к декабрю 2027',[],''],
+  [1,'HO','Ассистент основателя и контроль поручений во всех группах',1,2,'AI STRATEG','Светофор поручений каждое утро в 9:00',[14],'crm'],
   [1,'HO','Оргсхема холдинга «сейчас / цель», ЦКП каждой должности',2,2,'Член правления по AI','У каждой должности один измеримый результат',[],''],
-  [1,'RB','Оргсхема Rebar: 40 человек, 3 продавца → целевая',3,2,'Директор Rebar','Кто за что отвечает, кого не хватает',[],''],
+  [1,'RB','Оргсхема Rebar: 40 человек, 3 продавца → целевая',2,2,'Директор Rebar','Кто за что отвечает, кого не хватает',[],''],
   [1,'GX','Оргсхема Geotex: Ташкент ↔ Ургенч, владельцы склада и закупок',3,2,'Руководитель проекта Geotex','У склада и закупок в Хорезме есть владельцы',[13],''],
-  [1,'HO','Контроль поручений: одна задача — один ответственный',3,3,'AI STRATEG','Все поручения из групп — в одном списке со сроком',[14],'crm'],
-  [1,'HO','Должностные: пункты с баллами, сумма 100',4,3,'HR + директора','Понятно, за что платят: оклад привязан к баллам',[],'hire'],
-  [1,'HO','Матрица полномочий: скидки, закупки, отсрочки, тендеры',5,3,'Основатели','Директор решает в пределах лимита без звонка основателю',[],''],
-  [2,'RB','Процесс «заявка → КП → договор → оплата → отгрузка»',5,3,'Директор Rebar','Схема по отделам, цифры на каждом шаге',[0],'kp'],
-  [2,'GX','Процесс «закупка → приход → склад → выпуск → отгрузка»',5,4,'Директор завода Geotex','Ни одной закупки и выдачи мимо процесса',[7,9],''],
-  [2,'HO','Процесс «тендер → контракт»',7,2,'Тендер-менеджер','Отбор тендеров каждое утро, брокер — только для подачи',[6],'radar'],
-  [2,'GX','Регламент погрузки: QR рулона ↔ заказ',8,3,'Склад Geotex','Не тот рулон физически не грузится',[11],'disp'],
-  [2,'HO','Проверка технологом, форс-мажоры (свет, сырьё), обучение людей',9,4,'Технологи + AI STRATEG','Процесс проверен знающим человеком, люди сдали чек-лист',[17],'coach'],
-  [3,'HO','Единая номенклатура Geotex и Rebar, справочник клиентов',6,3,'Бухгалтерия','Один код товара и клиента на весь холдинг',[15],'sku'],
-  [3,'RB','База клиентов: чистка 1 000–10 000+ номеров, статусы, причины отказа',6,4,'РОП Rebar','Каждый номер со статусом и готов к обзвону',[2],'crm'],
-  [3,'GX','Склад на QR: приход, выдача, списание, фото накладной',7,6,'Склад Geotex','Остаток в моменте, инвентаризация без сюрпризов',[9,10],'wh'],
-  [3,'RB','База оплат и должников вместо обзвона раз в 2 недели',8,3,'Бухгалтер Rebar','Долг каждого клиента виден каждое утро',[5],'ar'],
-  [3,'GX','Закупки Хорезма и наличные — фото чека в группу',8,4,'Закупщик + кассир','Каждая закупка в 1С в тот же день',[7,8],'buy'],
-  [3,'HO','База сотрудников: корпоративные аккаунты и SIM',10,2,'HR','Уход человека не уносит клиентов и переписку',[],'tab'],
-  [3,'HO','Правило «чего нет в системе — того не было»',12,1,'Основатели','Отчёты только из системы, Excel — архив',[16],''],
-  [4,'HO','Ритм: планёрка 15 мин, отчёт по понедельникам, ССП раз в месяц',4,49,'Член правления по AI','«По плану / отстаём / опережаем» вместо «всё хорошо»',[18],'crm'],
-  [4,'RB','ССП Rebar: 5 млрд сум в месяц → неделя → день → продавец',9,4,'Директор Rebar + финансы','План разложен до дня и до каждого продавца',[1],'cash'],
-  [4,'GX','ССП Geotex: выпуск, отгрузка, оплата по неделям',10,4,'Руководитель проекта Geotex','Excel по понедельникам больше не нужен',[12],'cash'],
-  [4,'HO','Cash flow план/факт, платёжный календарь на 8 недель',11,4,'Финдиректор','Касса видна вперёд, а не задним числом',[],'cash'],
-  [4,'HO','Веса отделов и KPI: % плана → бонус',12,4,'Директора + HR','Бонус считается из системы, его нельзя накрутить',[],'tab'],
-  [4,'HO','Себестоимость по марке и диаметру, точка безубыточности',13,4,'Финансы + технологи','Маржа по каждой позиции, точка безубыточности на виду',[],'sku'],
-  [5,'RB','Волна 1 Rebar: цены рынка, разбор звонков, AI-менеджер',7,8,'РОП Rebar','Цена рынка каждое утро, каждый звонок оценён',[3,4],'price'],
-  [5,'GX','Волна 1 Geotex: складской бот и сверка отгрузки',12,6,'Склад Geotex','Расхождение склада видно в тот же день',[10,11],'wh'],
-  [5,'RB','Голосовой агент: обзвон холодной базы',13,6,'РОП Rebar','До 40 звонков параллельно, горячие лиды — продавцам',[2],'mgr'],
-  [5,'HO','Пульт v1: Rebar и Geotex на одном экране',14,6,'AI STRATEG','Основатели видят цифры не со слов директоров',[16,15],'cash'],
-  [5,'HO','Онбординг 7 ролей за 9 шагов: инструмент → уроки → аттестация',10,22,'AI STRATEG','Ключевые роли работают по системе, а не по памяти',[13],'coach'],
-  [5,'HO','Волна 2: казначей, дебиторка, AI-бухгалтер',17,8,'Финдиректор','Закрытие месяца за 3 дня вместо 2 недель',[5,8],'ar'],
-  [6,'GX','Учёт смен и справочник причин простоев (Dilo)',18,4,'Начальник цеха Geotex','Смена в пульте сразу после пересменки',[12,17],'oee'],
-  [6,'RB','Учёт смен пултрузии, QR и паспорт на бухту',18,4,'Начальник цеха Rebar','Каждая бухта со своим паспортом',[],'pass'],
-  [6,'HO','Датчики и камеры на линиях',22,8,'Главный механик','Данные с линий без ручного ввода',[],'oee'],
+  [1,'HO','Должностные: пункты с баллами, сумма 100',3,4,'HR + директора','Понятно, за что платят: оклад привязан к баллам',[],'hire'],
+  [1,'HO','Матрица полномочий: скидки, закупки, отсрочки, тендеры',4,3,'Основатели','Директор решает в пределах лимита без звонка основателю',[],''],
+  [2,'RB','Процесс «заявка → КП → договор → оплата → отгрузка»',3,3,'Директор Rebar','Схема по отделам, цифры на каждом шаге',[0],'kp'],
+  [2,'GX','Процесс «закупка → приход → склад → выпуск → отгрузка»',3,4,'Директор завода Geotex','Ни одной закупки и выдачи мимо процесса',[7,9],''],
+  [2,'HO','Процесс «тендер → контракт»',4,2,'Тендер-менеджер','Отбор тендеров каждое утро, брокер — только для подачи',[6],'radar'],
+  [2,'GX','Регламент погрузки: QR рулона ↔ заказ',5,3,'Склад Geotex','Не тот рулон физически не грузится',[11],'disp'],
+  [2,'HO','Проверка технологом, форс-мажоры (свет, сырьё), обучение людей',6,5,'Технологи + AI STRATEG','Процесс проверен знающим человеком, люди сдали чек-лист',[17],'coach'],
+  [3,'RB','База клиентов: чистка 1 000–10 000+ номеров, статусы, причины отказа',2,4,'РОП Rebar','Каждый номер со статусом и готов к обзвону',[2],'crm'],
+  [3,'HO','Единая номенклатура Geotex и Rebar, справочник клиентов',4,3,'Бухгалтерия','Один код товара и клиента на весь холдинг',[15],'sku'],
+  [3,'RB','База оплат и должников вместо обзвона раз в 2 недели',4,3,'Бухгалтер Rebar','Долг каждого клиента виден каждое утро',[5],'ar'],
+  [3,'GX','Склад на QR: приход, выдача, списание, фото накладной',5,6,'Склад Geotex','Остаток в моменте, инвентаризация без сюрпризов',[9,10],'wh'],
+  [3,'GX','Закупки Хорезма и наличные — фото чека в группу',5,4,'Закупщик + кассир','Каждая закупка в 1С в тот же день',[7,8],'buy'],
+  [3,'HO','Интеграции: 1С, Sheets, Telegram, Didox, IP-телефония; защита данных',3,8,'AI STRATEG','Цифры из одного места, доступ по ролям',[19],'acc'],
+  [3,'HO','База сотрудников: корпоративные аккаунты и SIM',8,2,'HR','Уход человека не уносит клиентов и переписку',[],'tab'],
+  [3,'HO','Правило «чего нет в системе — того не было»',11,2,'Основатели','Отчёты только из системы, Excel — архив',[16],''],
+  [4,'HO','Ритм: планёрка 15 мин, отчёт по понедельникам, ССП раз в месяц',2,51,'Член правления по AI','«По плану / отстаём / опережаем» вместо «всё хорошо»',[18],'crm'],
+  [4,'RB','ССП Rebar: 5 млрд сум в месяц → неделя → день → продавец',4,3,'Директор Rebar + финансы','План разложен до дня и до каждого продавца',[1],'cash'],
+  [4,'GX','ССП Geotex: выпуск, отгрузка, оплата по неделям',8,4,'Руководитель проекта Geotex','Excel по понедельникам больше не нужен',[12],'cash'],
+  [4,'HO','Cash flow план/факт, платёжный календарь на 8 недель',9,4,'Финдиректор','Касса видна вперёд, а не задним числом',[],'cash'],
+  [4,'HO','Веса отделов и KPI: % плана → премия',11,4,'Директора + HR','Премия считается из системы, её нельзя накрутить',[],'tab'],
+  [4,'HO','Себестоимость по марке и диаметру, точка безубыточности',12,5,'Финансы + технологи','Маржа по каждой позиции, точка безубыточности на виду',[],'sku'],
+  [5,'RB','Rebar: цены рынка, разбор звонков, AI-менеджер',3,4,'РОП Rebar','Цена рынка каждое утро, каждый звонок оценён',[3,4],'price'],
+  [5,'RB','Голосовой агент: обзвон холодной базы',5,2,'РОП Rebar','До 40 звонков параллельно, горячие лиды — продавцам',[2],'mgr'],
+  [5,'GX','Geotex: складской бот и сверка отгрузки',8,5,'Склад Geotex','Расхождение склада видно в тот же день',[10,11],'wh'],
+  [5,'HO','Онбординг 7 ролей за 9 шагов: инструмент → уроки → аттестация',6,17,'AI STRATEG','Ключевые роли работают по системе, а не по памяти',[13],'coach'],
+  [5,'HO','Пульт v1: Rebar и Geotex на одном экране',10,4,'AI STRATEG','Основатели видят цифры не со слов директоров',[16,15],'cash'],
+  [5,'HO','Финансы: казначей, дебиторка, AI-бухгалтер',12,6,'Финдиректор','Закрытие месяца за 3 дня вместо 2 недель',[5,8],'ar'],
+  [5,'HO','Остальные агенты продаж и контроля, тест-драйв',16,7,'AI STRATEG','20 агентов на процессах, лишнее убрано',[],'rep'],
+  [6,'GX','Учёт смен и справочник причин простоев (Dilo)',14,3,'Начальник цеха Geotex','Смена в пульте сразу после пересменки',[12,17],'oee'],
+  [6,'RB','Учёт смен пултрузии, QR и паспорт на бухту',14,3,'Начальник цеха Rebar','Каждая бухта со своим паспортом',[],'pass'],
+  [6,'HO','Датчики и камеры на линиях',16,6,'Главный механик','Данные с линий без ручного ввода',[],'oee'],
+  [6,'GX','Vision-контроль полотна, SPC по плотности',19,7,'Лаборатория Geotex','Брак ловится до упаковки',[],'vis'],
+  [6,'RB','Агент режимов печи и Vision стержня',19,7,'Технолог Rebar','Режим под каждую марку и диаметр',[],'cure'],
+  [6,'HO','Ассистент стандартов: ISO, отчёт для ЕБРР',18,6,'Качество + AI STRATEG','Отчёт для ЕБРР за 1 минуту',[],'spc'],
+  [6,'HO','Подключение KIG к пульту',21,6,'AI STRATEG','Три завода в одном пульте',[],'melt'],
   [6,'HO','Контрольная диагностика · полгода',26,1,'AI STRATEG + член правления','Цель полугодия: 65–70 баллов на каждом заводе',[],''],
-  [6,'GX','Vision-контроль полотна, SPC по плотности',28,10,'Лаборатория Geotex','Брак ловится до упаковки',[],'vis'],
-  [6,'RB','Агент режимов печи и Vision стержня',28,10,'Технолог Rebar','Режим под каждую марку и диаметр',[],'cure'],
-  [7,'HO','Предиктивный ТО иглопробивных машин и пултрузии',36,10,'Главный механик','Ремонт до поломки, а не после',[],'pdm'],
-  [7,'HO','S&OP раз в месяц: продажи ↔ производство ↔ сырьё ↔ деньги',38,10,'Основатели + директора','Один план на холдинг вместо трёх',[],'fc'],
-  [7,'HO','Пульт v2: бортовая панель холдинга, подключение KIG',40,10,'AI STRATEG','Основатель видит весь холдинг за 20 минут утром',[],'cash'],
+  [7,'HO','Сопровождение: настройка и новые сценарии',27,26,'AI STRATEG','Система живёт и растёт без переделок',[],''],
+  [7,'HO','Пульт v2: бортовая панель холдинга',27,8,'AI STRATEG','Основатель видит весь холдинг за 20 минут утром',[],'cash'],
+  [7,'HO','S&OP раз в месяц: продажи ↔ производство ↔ сырьё ↔ деньги',29,10,'Основатели + директора','Один план на холдинг вместо трёх',[],'fc'],
+  [7,'HO','Предиктивный ТО по накопленной истории',34,12,'Главный механик','Ремонт до поломки, а не после',[],'pdm'],
   [7,'HO','Итоговая диагностика → 90+ баллов',51,2,'AI STRATEG + член правления','Система работает без ручного сбора цифр',[],'']
 ];
 const GPL = {GX:['Geotex','var(--a5)'], RB:['Rebar','var(--a3)'], HO:['Холдинг','var(--accent)']};
@@ -1545,18 +1789,18 @@ const sum = a => a.reduce((x, y) => x + y, 0);
 const GSC = {RB:[sum(DIAG.map(d => d[3])), sum(DIAG.map(d => d[5])), sum(D12)], GX:[sum(DIAG.map(d => d[4])), sum(DIAG.map(d => d[6])), sum(D12)]};
 const scoreAt = (p, k) => { const s = GSC[p]; return Math.round(k <= 26 ? s[0] + (s[1] - s[0]) * k / 26 : s[1] + (s[2] - s[1]) * (k - 26) / 26); };
 const lvlOf = v => v < 30 ? 'Хаос' : v < 50 ? 'Учёт' : v < 70 ? 'Процессы' : v < 85 ? 'Управление по цифрам' : 'AI-управление';
-const ROLES = [['Директор Rebar',10,14],['Продавцы Rebar (3)',12,17],['Руководитель проекта Geotex',13,17],['Заведующий складом Geotex',14,19],['Закупщик, Хорезм',16,20],['Кассир / оплаты',20,25],['Начальники смен',24,31]];
+const ROLES = [['Директор Rebar',6,9],['Продавцы Rebar (3)',6,10],['Руководитель проекта Geotex',8,11],['Заведующий складом Geotex',9,13],['Закупщик, Хорезм',10,13],['Кассир / оплаты',13,17],['Начальники смен',16,22]];
 const ONB = ['Диагностика роли','Вход: обязанности, цели недели и месяца','Практика: инструмент уже работает в цехе','Telegram-платформа роли','Видеоуроки','Чек-листы и аттестация','Порядок и ссылки','Проверка','Тиражирование на смену и завод'];
 const gpos = w => `calc(var(--lw) + (100% - var(--lw)) * ${(w / 52).toFixed(4)})`;
 const mpos = m => Math.max(0, (new Date(2027, m, 1) - W0) / 864e5 / 364);
 
 $('#v-plan').innerHTML = `
-<div class="vh"><div class="eyebrow">Систематизация двух заводов · Geotex + Rebar · по итогам аудита</div><h1>От Excel к полной автоматизации: <em>8 ступеней за 52 недели</em></h1>
-<p class="lede">Порядок взят из методики систематизации: сначала оргсхема и ответственные, потом процессы, базы и цифры, и только потом AI и цех. Каждая строка Ганта закрывает конкретную точку потерь из аудита. Rebar начинает с продаж (там деньги), Geotex — со склада и закупок (там они теряются).</p></div>
-<div class="g4">${kpi('Срок','52','нед','янв – дек 2027')}${kpi('Задач в Ганте', GTASK.length, '', 'по 8 ступеням')}${kpi('Точек аудита закрыто', new Set(GTASK.flatMap(t => t[7])).size, 'из 20', 'у каждой своя строка')}${kpi('Диагностика сейчас', GSC.RB[0] + ' / ' + GSC.GX[0], '', 'Rebar / Geotex → цель 90', 'wn')}</div>
+<div class="vh"><div class="eyebrow">Систематизация двух заводов · Geotex + Rebar · по итогам аудита</div><h1>От Excel к полной автоматизации: <em>8 ступеней, 26 недель внедрения</em></h1>
+<p class="lede">Порядок взят из методики систематизации: сначала оргсхема и ответственные, потом процессы, базы и цифры, и только потом AI и цех. Каждая строка Ганта закрывает конкретную точку потерь из аудита. Rebar начинает с продаж (там деньги), Geotex — со склада и закупок (там они теряются). Недели 1–26 — внедрение в пакете $118 000, недели 27–52 — сопровождение и развитие. Платежи привязаны к воротам и видны прямо на Ганте.</p><div class="vh-act"><button class="btn pri" type="button" data-scope="all">Весь объём работ →</button><a class="btn ghost" href="https://claude.ai/artifact/JJsBbixKD7bqdeg7yTnLio" target="_blank" rel="noopener">Коммерческое предложение</a></div></div>
+<div class="g4">${kpi('Внедрение','26','нед','+ 26 недель сопровождения')}${kpi('Задач в Ганте', GTASK.length, '', 'по 8 ступеням')}${kpi('Точек аудита закрыто', new Set(GTASK.flatMap(t => t[7])).size, 'из 20', 'у каждой своя строка')}${kpi('Диагностика сейчас', GSC.RB[0] + ' / ' + GSC.GX[0], '', 'Rebar / Geotex → цель 90', 'wn')}</div>
 
-<div class="glass pad sec"><div class="sec-h"><h2>Схема перехода</h2><p>нажмите ступень — Гант покажет, что будет готово к её воротам</p></div>
-  <div class="stair" id="stair">${STEPS.map((s, i) => `<button type="button" class="st" data-st="${i}" style="--h:${i * 16}px"><span class="no">${i}</span><span class="w">нед ${s.s}–${s.g}</span><b>${s.n}</b><p>${s.w}</p><span class="gt8"><i>◆</i>${s.gate}</span></button>`).join('')}</div>
+<div class="glass pad sec"><div class="sec-h"><h2>Схема перехода</h2><p>«Объём работ» — вопросы, шаги, чек-лист и результаты ступени</p></div>
+  <div class="stair" id="stair">${STEPS.map((s, i) => `<div class="st" style="--h:${i * 16}px"><span class="no">${i}</span><span class="w">нед ${s.s}–${s.g}</span><b>${s.n}</b><p>${s.w}</p><span class="gt8"><i>◆</i>${s.gate}</span><div class="st-a"><button type="button" class="st-b pri" data-scope="${i}">Объём работ</button><button type="button" class="st-b" data-st="${i}">На Ганте</button></div></div>`).join('')}</div>
   <div class="stair-ax"><span>Хаос: всё на людях</span><span>Учёт</span><span>Процессы</span><span>Управление по цифрам</span><span>AI-управление</span></div>
 </div>
 
@@ -1577,10 +1821,10 @@ $('#v-plan').innerHTML = `
 <div class="g2">
   <div class="glass pad sec"><div class="sec-h"><h2><span class="pdot" style="background:var(--a3)"></span>Rebar: начинаем с денег в продажах</h2></div>
     <p class="note">Загрузка ~34% мощности, база 1 000–10 000+ номеров не обзвонена, цены конкурентов неизвестны. Каждые +10% загрузки — около +2 млрд сум в месяц.</p>
-    <div class="list">${[['нед 6–9','База клиентов: статусы и причины отказа'],['нед 7–14','Цены рынка каждое утро и разбор звонков'],['нед 8–10','Должники каждый день, а не раз в 2 недели'],['нед 9–12','ССП: 5 млрд сум → неделя → день → продавец'],['нед 13–18','Голосовой агент обзванивает холодную базу'],['нед 18–21','Учёт смен пултрузии, паспорт на бухту']].map(x => `<div class="li"><span class="tm">${x[0]}</span><div class="t">${x[1]}</div></div>`).join('')}</div></div>
+    <div class="list">${[['нед 2–5','База клиентов: статусы и причины отказа'],['нед 3–6','Цены рынка каждое утро и разбор звонков'],['нед 4–6','Должники каждый день, а не раз в 2 недели'],['нед 4–6','ССП: 5 млрд сум → неделя → день → продавец'],['нед 5–6','Голосовой агент обзванивает холодную базу'],['нед 14–16','Учёт смен пултрузии, паспорт на бухту']].map(x => `<div class="li"><span class="tm">${x[0]}</span><div class="t">${x[1]}</div></div>`).join('')}</div></div>
   <div class="glass pad sec"><div class="sec-h"><h2><span class="pdot" style="background:var(--a5)"></span>Geotex: сначала закрываем утечки склада</h2></div>
     <p class="note">Закупки в Хорезме «в телефоне», наличные мимо 1С, списания нет, инвентаризация раз в 2 месяца с расхождениями, отгружают не тот рулон.</p>
-    <div class="list">${[['нед 3–4','Владельцы склада и закупок в оргсхеме'],['нед 5–8','Процесс «закупка → склад → выпуск → отгрузка»'],['нед 7–12','Склад на QR: приход, выдача, списание'],['нед 8–11','Фото накладной и чека — закупка в 1С в тот же день'],['нед 8–10','Сверка QR рулона с заказом до погрузки'],['нед 18–21','Учёт смен Dilo вместо Excel по понедельникам']].map(x => `<div class="li"><span class="tm">${x[0]}</span><div class="t">${x[1]}</div></div>`).join('')}</div></div>
+    <div class="list">${[['нед 3–4','Владельцы склада и закупок в оргсхеме'],['нед 3–6','Процесс «закупка → склад → выпуск → отгрузка»'],['нед 5–10','Склад на QR: приход, выдача, списание'],['нед 5–8','Фото накладной и чека — закупка в 1С в тот же день'],['нед 5–7','Сверка QR рулона с заказом до погрузки'],['нед 14–16','Учёт смен Dilo вместо Excel по понедельникам']].map(x => `<div class="li"><span class="tm">${x[0]}</span><div class="t">${x[1]}</div></div>`).join('')}</div></div>
 </div>
 
 <div class="glass pad sec"><div class="sec-h"><h2>Диагностика на 100 баллов</h2><p>оценка по 5 встречам аудита · точный счёт — в неделю 1–2 · повтор каждые 6 месяцев</p></div>
@@ -1616,6 +1860,7 @@ $('#v-plan').innerHTML = `
   function draw(){
     const show = t => filt === 'Все' || t[1] === pk[filt];
     let h = `<div class="gt-r gt-hd"><div class="gt-l"><b>Ступень / задача</b></div><div class="gt-tr">${MON.map((m, i) => `<span class="gt-m" style="left:${mpos(i) * 100}%">${m}</span>`).join('')}</div></div>`;
+    h += `<div class="gt-r gt-pay"><div class="gt-l"><b>Оплата по воротам</b></div><div class="gt-tr"><span class="gt-pk" style="width:50%">внедрение · $118 000</span><span class="gt-pk sup" style="left:50%;width:50%">сопровождение · входит в пакет</span>${SPAY.slice(0, 4).map(p => `<span class="gt-usd" style="${p.w ? `left:${p.w / 52 * 100}%` : 'left:2px;transform:none'}" title="${p.t}: ${p.g}">$${(p.v / 1000).toFixed(1).replace('.', ',')}k</span>`).join('')}</div></div>`;
     STEPS.forEach((s, si) => {
       const rows = GTASK.map((t, i) => [t, i]).filter(x => x[0][0] === si && show(x[0]));
       if (!rows.length) return;
@@ -1642,7 +1887,8 @@ $('#v-plan').innerHTML = `
       <h3>${t[2]}</h3>
       <div class="gi-g"><div><span class="ck-l">Ответственный</span><b>${t[5]}</b></div><div><span class="ck-l">Результат</span><b>${t[6]}</b></div></div>
       ${t[7].length ? `<div><span class="ck-l">Закрывает из аудита</span><div class="list">${t[7].map(j => `<div class="li"><span class="pill ${PAINS[j][3]}">${PAINS[j][0]}</span><div class="t">${PAINS[j][1]}</div></div>`).join('')}</div></div>` : ''}
-      ${t[8] ? `<div><span class="ck-l">Агент, который это держит</span>${agentChip(t[8])}</div>` : ''}`;
+      ${t[8] ? `<div><span class="ck-l">Агент, который это держит</span>${agentChip(t[8])}</div>` : ''}
+      <button class="btn ghost" type="button" data-scope="${t[0]}" style="align-self:flex-start">Объём работ ступени ${t[0]} →</button>`;
   }
   document.addEventListener('click', e => {
     const r = e.target.closest('[data-gt]'); if (r) { sel = +r.dataset.gt; draw(); return; }
@@ -1654,6 +1900,179 @@ $('#v-plan').innerHTML = `
   draw();
 })();
 
+
+/* scope modal */
+let scDone = {}; try { scDone = JSON.parse(localStorage.getItem('sa-scope') || '{}'); } catch (e) {}
+const usd = v => '$' + v.toLocaleString('ru-RU');
+const payFor = g => SPAY.find(p => p.w >= g) || SPAY[SPAY.length - 1];
+function scopeHTML(i){
+  const S = SCOPE[i], st = STEPS[i], pay = SPAY[S.pay], tasks = GTASK.filter(t => t[0] === i);
+  const done = S.check.filter((c, j) => scDone[i + '-' + j]).length;
+  return `<div class="sx-h"><span class="sx-no">${i}</span><div><span class="eyebrow">Ступень ${i} из 7 · ${S.w}</span><h2>${S.n}</h2><p class="note">${S.goal}</p></div></div>
+  <div class="sx-k"><div><span class="ck-l">Ценность</span><b>${usd(S.value)}</b></div><div><span class="ck-l">В пакете</span><b>${usd(S.price)}</b></div><div><span class="ck-l">Ворота</span><b>${st.gate}</b></div><div><span class="ck-l">Платёж</span><b>${pay.v ? pay.t + ' · ' + usd(pay.v) : pay.t}</b></div></div>
+  <div class="sx-g">
+    <section><h3>Вопросы, которые задаём</h3><ol class="sx-ol">${S.q.map(x => `<li>${x}</li>`).join('')}</ol></section>
+    <section><h3>Шаги работы</h3><div class="sx-steps">${S.steps.map((x, j) => `<div class="sx-s"><span>${j + 1}</span><div>${x[0]}<em>${x[1]}</em></div></div>`).join('')}</div></section>
+    <section><h3>Чек-лист ворот <span class="note" data-scc="${i}">${done} из ${S.check.length}</span></h3><div class="sx-chk">${S.check.map((c, j) => `<label><input type="checkbox" data-sc="${i}-${j}"${scDone[i + '-' + j] ? ' checked' : ''}><span>${c}</span></label>`).join('')}</div></section>
+    <section><h3>Что получает SA GROUP</h3><ul class="sx-ul">${S.out.map(x => `<li>${x}</li>`).join('')}</ul><h3 style="margin-top:14px">Что нужно от SA GROUP</h3><ul class="sx-ul n">${S.need.map(x => `<li>${x}</li>`).join('')}</ul></section>
+  </div>
+  <section><h3>Задачи на Ганте · ${tasks.length}</h3><div class="sx-tasks">${tasks.map(t => `<div><i style="background:${GPL[t[1]][1]}"></i><span>${t[2]}</span><em>нед ${t[3]}–${t[3] + t[4] - 1}</em></div>`).join('')}</div></section>
+  <p class="note">Из пакета: ${S.pkg}. Ценность ступени — её доля в $183 000, цена — та же доля в $118 000.</p>`;
+}
+document.body.insertAdjacentHTML('beforeend', `<div class="sx" id="sx" hidden><div class="sx-bg" data-sxclose></div><div class="sx-p glass" role="dialog" aria-modal="true" aria-label="Объём работ"><div class="sx-top"><div class="seg" id="sxNav"></div><button class="btn ghost" type="button" data-sxclose aria-label="Закрыть">Закрыть ✕</button></div><div id="sxBody"></div><div class="sx-foot"><button class="btn ghost" type="button" id="sxPrev">← Назад</button><button class="btn pri" type="button" id="sxNext">Дальше →</button></div></div></div>`);
+let sxI = 0;
+function sxShow(i){
+  sxI = i; const all = i === 'all';
+  $('#sxNav').innerHTML = ['Всё', ...SCOPE.map((x, j) => String(j))].map((x, j) => `<button type="button" data-sxgo="${j ? j - 1 : 'all'}" aria-pressed="${(all && !j) || (!all && j - 1 === i)}">${x}</button>`).join('');
+  $('#sxBody').innerHTML = all ? `<div class="sx-h"><span class="sx-no">∑</span><div><span class="eyebrow">Весь объём работ · Geotex + Rebar</span><h2>8 ступеней · ${GTASK.length} задач · ${SCOPE.reduce((a, x) => a + x.check.length, 0)} пунктов чек-листа</h2><p class="note">Ценность ${usd(SCOPE.reduce((a, x) => a + x.value, 0))} → пакет ${usd(SCOPE.reduce((a, x) => a + x.price, 0))}. Нажмите ступень, чтобы открыть вопросы, шаги и чек-лист.</p></div></div>
+    <div class="tbl"><table class="sx-all"><thead><tr><th>Ступень</th><th>Недели</th><th>Что получает SA GROUP</th><th>Ценность</th><th>В пакете</th></tr></thead><tbody>${SCOPE.map((x, j) => `<tr data-sxgo="${j}"><td><b>${j} · ${x.n}</b></td><td>${x.w}</td><td>${x.out.join(' · ')}</td><td>${usd(x.value)}</td><td><b>${usd(x.price)}</b></td></tr>`).join('')}<tr class="tot"><td><b>Итого</b></td><td>52 нед</td><td>34 агента, пульт, систематизация двух заводов, сопровождение</td><td>${usd(183000)}</td><td><b>${usd(118000)}</b></td></tr></tbody></table></div>
+    <div class="sx-pay">${SPAY.map(p => `<div class="card"><span class="ck-l">${p.t}</span><b>${p.v ? usd(p.v) : 'включено'}</b><span class="note">${p.g}</span></div>`).join('')}</div>` : scopeHTML(i);
+  $('#sxPrev').disabled = all || i === 0; $('#sxNext').textContent = all ? 'Ступень 0 →' : i === SCOPE.length - 1 ? 'Готово ✓' : 'Ступень ' + (i + 1) + ' →';
+  $('#sx').hidden = false; document.body.classList.add('sx-open'); $('#sxBody').scrollTop = 0; const pp = document.querySelector('.sx-p'); if (pp) pp.scrollTop = 0;
+}
+const sxClose = () => { $('#sx').hidden = true; document.body.classList.remove('sx-open'); };
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-scope]'); if (o) { sxShow(o.dataset.scope === 'all' ? 'all' : +o.dataset.scope); return; }
+  const g = e.target.closest('[data-sxgo]'); if (g) { sxShow(g.dataset.sxgo === 'all' ? 'all' : +g.dataset.sxgo); return; }
+  if (e.target.closest('[data-sxclose]')) sxClose();
+});
+$('#sxPrev').addEventListener('click', () => { if (sxI !== 'all' && sxI > 0) sxShow(sxI - 1); });
+$('#sxNext').addEventListener('click', () => { if (sxI === 'all') sxShow(0); else if (sxI < SCOPE.length - 1) sxShow(sxI + 1); else sxClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sx').hidden) sxClose(); });
+document.addEventListener('change', e => { const c = e.target.closest('[data-sc]'); if (!c) return; scDone[c.dataset.sc] = c.checked; try { localStorage.setItem('sa-scope', JSON.stringify(scDone)); } catch (er) {} const i = +c.dataset.sc.split('-')[0]; const n = SCOPE[i].check.filter((x, j) => scDone[i + '-' + j]).length; const l = document.querySelector(`[data-scc="${i}"]`); if (l) l.textContent = n + ' из ' + SCOPE[i].check.length; });
+
+/* ---------- CJM + EJM ---------- */
+/* stage: n, src ('' = гипотеза), who, tp, pain, fix, m, emo [как есть, как будет], ag */
+const JMAPS = {
+  rb: {t:'CJM · Rebar', who:'Строитель или прораб на объекте', lead:'Основные продажи идут через знакомства: торговая команда ездит по стройкам, берёт номера и звонит. CRM ведут только для мелких заявок из Instagram, половина из них ошибочные.', c:'var(--a3)', mot:1, rows:[
+    {n:'Узнаёт', src:'20.11', who:'Слышит о Rebar от другого строителя или видит торгового на объекте', tp:'Сарафан, визит на стройку, номер со щита, Instagram', pain:'Номера строек меняются, база путается. Поиск новых объектов держится на ногах трёх продавцов', fix:'Агент собирает новые объекты и номера, мелкие заявки из Instagram разбирает AI-менеджер', m:'Новых объектов в неделю', emo:[0, 1], ag:'mgr'},
+    {n:'Думает', src:'20.11', who:'Сразу не покупает, возвращается в течение месяца', tp:'Телефон продавца', pain:'Ждём, пока позвонит сам. Никто не напоминает о себе, клиент уходит к тому, кто позвонил раньше', fix:'Агент ведёт касания: продавцу — кому позвонить сегодня, клиенту — расчёт и примеры объектов', m:'Доля вернувшихся за 30 дней', emo:[-1, 1], ag:'crm'},
+    {n:'Запрос и цена', src:'20.11', who:'Звонит: «нужно столько-то квадратов». Продавец уточняет метраж и называет цену', tp:'Звонок, Telegram', pain:'Цены конкурентов неизвестны, цену называют на ощупь. Звонки не записываются', fix:'Цена рынка каждое утро, КП за минуту, каждый звонок записан и оценён', m:'Время до КП, конверсия запрос → договор', emo:[-1, 2], ag:'price'},
+    {n:'Договор и оплата', src:'20.11', who:'Подписывает договор и переводит деньги', tp:'Договор, банк', pain:'Договор и счёт готовят вручную. Сроки от запроса до оплаты никто не считает', fix:'Шаблон договора и счёта из CRM, оплата видна в тот же день', m:'Дней от запроса до оплаты', emo:[0, 1], ag:'kp'},
+    {n:'Отгрузка', src:'', who:'Ждёт машину на объект', tp:'Звонки водителю и продавцу', pain:'Гипотеза: время доставки клиент узнаёт звонком, статус не видно', fix:'Диспетчер рейсов: клиент получает время машины в Telegram', m:'Доставок в обещанное время', emo:[0, 1], ag:'disp'},
+    {n:'Повтор и рекомендация', src:'20.11', who:'Берёт ещё на следующий объект, даёт номер другому строителю', tp:'Звонок раз в ~2 недели: «когда заплатишь, есть ли ещё объём?»', pain:'Повтор и долги смешаны в одном звонке. Список должников — в Telegram у директора', fix:'Агент повторных продаж по графику объектов, отдельно агент дебиторки. Бонус за рекомендацию', m:'Доля повторных, долг > 30 дней', emo:[1, 2], ag:'rep'}
+  ]},
+  gx: {t:'CJM · Geotex', who:'Подрядчик дорожного или инфраструктурного объекта, дилер', lead:'Geotex продаёт в проекты и тендеры. Главная потеря клиента — не на продаже, а на отгрузке: уезжает не тот рулон, в накладной от руки ошибка в названии.', c:'var(--a5)', mot:4, rows:[
+    {n:'Тендер или проект', src:'07.11', who:'Ищет геотекстиль под проект дороги или выигрывает тендер', tp:'xarid, etender, биржа, проектировщик', pain:'Тендеры смотрит брокер раз в 3–4 дня, а на подачу 3–5 дней', fix:'Тендерный радар каждое утро с разбором ТЗ', m:'Тендеров замечено вовремя', emo:[-1, 1], ag:'radar'},
+    {n:'Подбор марки и документы', src:'сайты', who:'Сверяет марку с проектом, просит сертификаты', tp:'Сайт, звонок, e-mail', pain:'Две нумерации марок (100–800 и NSF/NRC/NU/NP), сертификаты разбросаны', fix:'AI-консультант подбирает марку под проект, пакет документов за минуту', m:'Время до пакета документов', emo:[-1, 1], ag:'tdoc'},
+    {n:'КП и договор', src:'', who:'Получает КП, согласует объём и график', tp:'КП, договор', pain:'Гипотеза: КП собирают вручную, график поставки не привязан к выпуску', fix:'AI-КП с ценой и сроком из плана производства', m:'Время до КП', emo:[0, 1], ag:'kp'},
+    {n:'Выпуск и резерв', src:'', who:'Ждёт, когда рулоны будут готовы', tp:'Звонки руководителю проекта', pain:'Гипотеза: клиент не видит, на каком этапе его заказ', fix:'Статус заказа: выпущено, на складе, в отгрузке', m:'Заказов в срок', emo:[-1, 1], ag:'oee'},
+    {n:'Отгрузка', src:'30.11 · 09.12', who:'Получает машину с рулонами и накладной', tp:'Склад, водитель, накладная', pain:'Уезжает не тот рулон, в накладной от руки ошибка в названии, отгрузка в выходные без контроля', fix:'QR рулона сверяется с заказом до погрузки, накладная формируется сама', m:'Ошибок отгрузки', emo:[-2, 2], ag:'disp'},
+    {n:'Приёмка и претензии', src:'30.11', who:'Проверяет рулоны на объекте, спорит при расхождении', tp:'Звонки, переписка', pain:'Споры с клиентом. На инвентаризации выясняется, что уехал другой рулон', fix:'Фото погрузки и QR — доказательство за минуту, агент рекламаций ведёт спор', m:'Дней на закрытие претензии', emo:[-2, 1], ag:'claim'},
+    {n:'Следующий объект', src:'', who:'Берёт на следующий участок или проект', tp:'Звонок, тендер', pain:'Гипотеза: о следующем объекте подрядчика узнаём случайно', fix:'Агент повторных продаж следит за объектами и тендерами клиента', m:'Доля повторных клиентов', emo:[0, 2], ag:'rep'}
+  ]},
+  ejm: {t:'EJM · сотрудник завода', who:'Оператор линии, продавец, кладовщик', lead:'Путь сотрудника от найма до ухода. Фактов из аудита здесь меньше, поэтому половина этапов — гипотезы. Их проверим опросом и интервью в первые 2 недели.', c:'var(--a2)', mot:3, rows:[
+    {n:'Найм', src:'20.11', who:'Ищет работу, проходит собеседование', tp:'Вакансия, звонок, интервью', pain:'Оператора для обзвона базы так и не нашли. Портрета должности и скрипта интервью нет', fix:'Агент найма: вакансия, фильтр, первое интервью. Портрет и ЦКП должности', m:'Дней до закрытия вакансии', emo:[0, 1], ag:'hire'},
+    {n:'Первый месяц', src:'09.12', who:'Учится на линии или в продажах', tp:'Мастер, коллеги, Telegram', pain:'Знания в головах мастеров. Приглашённый технолог работает месяц, и знания уходят с ним', fix:'Онбординг за 9 шагов, Coach-агент отвечает 24/7, техкарты в базе', m:'Дней до самостоятельной работы', emo:[-1, 1], ag:'coach'},
+    {n:'Испытательный срок', src:'', who:'Доказывает, что справляется', tp:'Руководитель', pain:'Гипотеза: нет целей первой недели и месяца, оценка «на глаз»', fix:'Чек-лист и аттестация, цели недели и месяца', m:'Прошли испытательный срок', emo:[-1, 1], ag:'coach'},
+    {n:'Ежедневная работа', src:'30.11 · 09.12', who:'Работает в смене, получает поручения', tp:'Десятки Telegram-групп, Excel, 1С', pain:'Поручения теряются в группах, учёт в Excel раз в неделю, директор сам переносит данные', fix:'Поручение со сроком и ответственным, ввод фото в группу, рутину берёт агент', m:'Поручений в срок', emo:[-2, 1], ag:'crm'},
+    {n:'Оценка и деньги', src:'', who:'Получает зарплату и премию', tp:'Руководитель, бухгалтерия', pain:'Гипотеза: KPI нет, премия по решению руководителя', fix:'Должностная с баллами, KPI из системы, премия по % плана', m:'Доля зарплаты по KPI', emo:[-1, 1], ag:'tab'},
+    {n:'Рост', src:'', who:'Хочет вырасти', tp:'Руководитель', pain:'Гипотеза: нет карьерной карты, неясно, как стать старшим', fix:'Карьерная карта: оператор → старший смены → мастер, с экзаменами', m:'Повышений изнутри', emo:[-1, 2], ag:'coach'},
+    {n:'Уход', src:'30.11', who:'Увольняется или его увольняют', tp:'Руководитель, HR', pain:'Заведующего складом уволили, а ошибки остались. С человеком уходят клиенты, номера и переписка', fix:'Передача дел по чек-листу, корпоративные аккаунты и SIM, знания в базе', m:'Текучесть, причины ухода', emo:[-2, 0], ag:'tab'}
+  ]}
+};
+const JMNEED = {
+  rb:['5–7 интервью со строителями: постоянными, новыми и ушедшими','Записи 20 звонков продавцов','Выгрузка: дни от запроса до оплаты, доля повторных, долги по дням','Откуда пришли последние 30 клиентов'],
+  gx:['5 интервью с подрядчиками и дилерами','Последние 10 претензий: что было не так и сколько стоило','Тендеры за год: замечено, подано, выиграно','Журнал отгрузок за 2 месяца'],
+  ejm:['Анонимный опрос 10–15 сотрудников двух заводов','3 интервью с теми, кто ушёл за год','Текучесть и время закрытия вакансий за год','Как сейчас учат новичка на линии: пройти с ним первый день']
+};
+const JMROWS = [['who','Что делает'],['tp','Где контакт'],['pain','Что мешает сейчас'],['fix','Как будет'],['m','Метрика']];
+$('#v-cjm').innerHTML = `
+<div class="vh"><div class="eyebrow">Путь клиента и путь сотрудника · по аудиту 07.11–09.12</div><h1>CJM и EJM: <em>где клиент и сотрудник спотыкаются</em></h1>
+<p class="lede">CJM — путь клиента от первого контакта до повторной покупки. EJM — путь сотрудника от найма до ухода. На каждом этапе видно, что мешает сейчас, что меняет система и как это измерить. Этапы, о которых прямо говорили на встречах, помечены датой. Остальные — гипотезы, проверим за первые 2 недели.</p></div>
+<div class="glass pad sec">
+  <div class="jm-top"><div class="seg" id="jmSeg">${Object.entries(JMAPS).map(([k, v], i) => `<button type="button" data-jm="${k}" aria-pressed="${i === 0}">${v.t}</button>`).join('')}</div>
+  <div class="jm-leg"><span><i class="f"></i>факт из аудита</span><span><i class="h"></i>гипотеза — проверить</span><span><i class="ln a"></i>как есть</span><span><i class="ln b"></i>как будет</span></div></div>
+  <div id="jmBox"></div>
+</div>
+<div class="g2" id="jmFoot"></div>`;
+function jmRender(k){
+  const J = JMAPS[k], R = J.rows, n = R.length, facts = R.filter(r => r.src).length;
+  const y = v => (2 - v) / 4 * 100;
+  const pts = i => R.map((r, j) => `${(j + .5) / n * 100},${y(r.emo[i]) * .8 + 10}`).join(' ');
+  const dots = i => R.map((r, j) => `<span class="jd ${i ? 'b' : 'a'}" style="left:${(j + .5) / n * 100}%;top:${y(r.emo[i]) * .8 + 10}%"></span>`).join('');
+  $('#jmBox').innerHTML = `<div class="jm-sum"><div><span class="ck-l">Кто</span><b>${J.who}</b></div><div><span class="ck-l">Этапов</span><b>${n} · фактов ${facts}, гипотез ${n - facts}</b></div><div><span class="ck-l">Момент истины</span><b>${R[J.mot].n}</b></div></div>
+  <p class="note">${J.lead}</p>
+  <div class="jw"><div class="jm" style="--n:${n}">
+    <div class="jh jl"></div>${R.map((r, j) => `<div class="jh${j === J.mot ? ' mot' : ''}${r.src ? '' : ' hyp'}"><span class="jno" style="background:${J.c}">${j + 1}</span><b>${r.n}</b><span class="jsrc">${r.src ? 'факт · ' + r.src : 'гипотеза'}</span>${j === J.mot ? '<span class="pill r">момент истины</span>' : ''}</div>`).join('')}
+    <div class="jl">Эмоция</div><div class="jemo" style="grid-column:2 / -1"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="50" y2="50" stroke="var(--hair)" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><polyline points="${pts(0)}" fill="none" stroke="var(--bad)" stroke-width="2" vector-effect="non-scaling-stroke"/><polyline points="${pts(1)}" fill="none" stroke="var(--good)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${dots(0)}${dots(1)}<span class="jemo-l t">доволен</span><span class="jemo-l b2">раздражён</span></div>
+    ${JMROWS.map(([key, lbl]) => `<div class="jl">${lbl}</div>${R.map((r, j) => `<div class="jc ${key}${j === J.mot ? ' mot' : ''}${r.src ? '' : ' hyp'}">${r[key]}${key === 'fix' && r.ag ? `<button type="button" class="jag" data-agent="${r.ag}">${AG[r.ag] ? AG[r.ag].n : ''}</button>` : ''}</div>`).join('')}`).join('')}
+  </div></div>`;
+  $('#jmFoot').innerHTML = `<div class="glass pad sec"><div class="sec-h"><h2>Чтобы карта стала точной</h2><p>2 недели, ступень 0 в плане перехода</p></div><div class="list">${JMNEED[k].map((x, i) => `<div class="li"><span class="pill b">${i + 1}</span><div class="t">${x}</div></div>`).join('')}</div></div>
+  <div class="glass pad sec"><div class="sec-h"><h2>Что это даёт</h2></div><div class="list">
+    <div class="li"><span class="pill g">1</span><div class="t"><b>Видно, где теряем деньги и людей,</b> по этапам, а не «в целом»</div></div>
+    <div class="li"><span class="pill g">2</span><div class="t"><b>У каждого этапа есть метрика,</b> её считает пульт, а не человек</div></div>
+    <div class="li"><span class="pill g">3</span><div class="t"><b>Агенты встают ровно туда, где больно:</b> на «момент истины» в первую очередь</div></div>
+  </div><div class="jm-links"><button class="btn ghost" type="button" data-go="audit">20 точек аудита →</button><button class="btn ghost" type="button" data-go="plan">План перехода · Гант →</button></div></div>`;
+}
+jmRender('rb');
+document.addEventListener('click', e => { const b = e.target.closest('[data-jm]'); if (!b) return; document.querySelectorAll('[data-jm]').forEach(x => x.setAttribute('aria-pressed', x === b)); jmRender(b.dataset.jm); });
+
+/* ---------- CONCEPT: how the system works ---------- */
+const CYCLE = [['Диагностика','100 баллов, CJM, EJM'],['Каркас','оргсхема, ЦКП, полномочия'],['Процессы','шаги, регламенты, чек-листы'],['Базы','клиенты, оплаты, склад'],['ССП и ритм','план/факт, KPI, встречи'],['AI-агенты','рутина и контроль'],['Пульт','решения основателя']];
+const CBLK = [
+  {n:'Управление', tools:['Оргсхема и ЦКП','Бизнес-процессы','ССП план/факт','Гант','Матрица полномочий'], ag:['crm','tab'], v:[['cockpit','Бортовая панель'],['founder','Основатель'],['plan','План · Гант']], m:'Поручений в срок, % плана'},
+  {n:'Люди', tools:['EJM','Должностные с баллами','KPI и премия','Онбординг за 9 шагов','Карьерная карта'], ag:['hire','coach','tab'], v:[['cjm','CJM и EJM'],['agents','AI-оргструктура']], m:'Дней до самостоятельной работы, текучесть'},
+  {n:'Финансы', tools:['Cash flow план/факт','База оплат и долгов','Себестоимость','Точка безубыточности'], ag:['cash','ar','acc','sku'], v:[['finance','Финансы'],['money','Экономика']], m:'Касса на 8 недель, долг > 30 дней'},
+  {n:'Продажи', tools:['CJM','База клиентов со статусами','Воронка по шагам','Скрипт и КП','Тендеры'], ag:['mgr','crm','price','calls','radar'], v:[['sales','Продажи и тендеры'],['cjm','CJM']], m:'Конверсия запрос → договор, загрузка'},
+  {n:'Склад и закупки', tools:['Склад на QR','Закупка с фото документа','Ежедневная сверка','Регламент погрузки'], ag:['wh','buy','disp','fc'], v:[['supply','Снабжение и склад'],['geotex','Завод Geotex']], m:'Расхождение склада, ошибки отгрузки'},
+  {n:'Производство и качество', tools:['Учёт смен','Причины простоев','Паспорт партии','SPC и лаборатория'], ag:['oee','vis','cure','spc','pass','pdm'], v:[['geotex','Geotex'],['rebar','Rebar'],['kig','KIG']], m:'OEE, брак'}
+];
+const CHAIN = [
+  ['Geotex · рулон', ['Кладовщик фотографирует накладную в группе','Агент вносит приход в 1С и сверяет с оплатой','Остаток склада обновлён в моменте','ССП: отгрузка дня — план/факт','KPI склада: расхождение 0,4%','Пульт: зелёный, внимания не нужно']],
+  ['Rebar · заявка', ['Строитель звонит: «нужно 800 м²»','Звонок записан, AI-КП за минуту по цене рынка','Сделка в базе клиентов со статусом','ССП продавца: факт дня +1 договор','KPI: конверсия и % плана','Пульт: план месяца 64% на 19-й день — жёлтый']]
+];
+const PRIN = [
+  ['Одна задача — один ответственный','Две подписи на задаче означают, что не отвечает никто.'],
+  ['Цифры только из системы','Чего нет в системе — того не было. Excel и группы — архив.'],
+  ['«По плану / отстаём / опережаем»','Вместо «всё хорошо». Так звучит каждый отчёт.'],
+  ['AI готовит — человек решает','Агент не платит, не меняет цены и не подписывает без утверждения.'],
+  ['Сначала инструкцию проверяет технолог','Потом учим людей. Ошибка в регламенте тиражируется на смену.'],
+  ['Раз в 6 месяцев — диагностика','Счёт 100 баллов показывает, растёт система или стоит.']
+];
+$('#v-concept').innerHTML = `
+<div class="vh"><div class="eyebrow">Концепция · методика систематизации + AI-агенты + пульт</div><h1>Одна система управления: <em>порядок, агенты, пульт</em></h1>
+<p class="lede">Сначала наводим порядок по методике: ответственные, процессы, базы, план/факт. Потом агенты берут рутину на себя и держат дисциплину. Пульт показывает основателю только то, что требует решения. Каждые 6 месяцев диагностика показывает, насколько выросла система.</p></div>
+<div class="g4">${kpi('Слоя системы','3','','порядок · агенты · пульт')}${kpi('Блоков управления','6','','как в диагностике')}${kpi('AI-агентов','34','','на трёх заводах')}${kpi('Цель диагностики','90','/ 100','через 12 месяцев','up')}</div>
+
+<div class="g21">
+  <div class="glass pad sec"><div class="sec-h"><h2>Цикл управления</h2><p>замыкается каждые 6 месяцев</p></div>
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--hair)" stroke-width=".6"/><circle cx="50" cy="50" r="38" fill="none" stroke="var(--accent)" stroke-width=".6" stroke-dasharray="1.2 2.4" class="ring-run"/></svg>
+      <div class="ring-c"><span class="ck-l">SA GROUP</span><b>Система управления</b><span class="note">Geotex · Rebar · KIG</span></div>
+      ${CYCLE.map((c, i) => { const a = -Math.PI / 2 + i / CYCLE.length * 2 * Math.PI; return `<div class="ring-n" style="left:${50 + 38 * Math.cos(a)}%;top:${50 + 38 * Math.sin(a)}%"><span>${i}</span><b>${c[0]}</b><em>${c[1]}</em></div>`; }).join('')}
+    </div>
+    <ol class="ring-list">${CYCLE.map((c, i) => `<li><span>${i}</span><b>${c[0]}</b> — ${c[1]}</li>`).join('')}</ol>
+  </div>
+  <div class="glass pad sec"><div class="sec-h"><h2>Три слоя</h2></div>
+    <div class="layers">
+      <div class="lay"><span class="ck-l">Слой 3 · видеть</span><b>Пульт</b><p>Бортовая панель холдинга, рабочие места основателя и директоров, Telegram mini app.</p></div>
+      <div class="lay"><span class="ck-l">Слой 2 · делать</span><b>34 AI-агента</b><p>Звонят, считают, сверяют, напоминают. Готовят решение и отдают человеку.</p></div>
+      <div class="lay base"><span class="ck-l">Слой 1 · порядок</span><b>Методика систематизации</b><p>Оргсхема и ЦКП, процессы, единые базы, ССП, KPI, CJM и EJM. Без этого слоя агентам не на что опереться.</p></div>
+    </div>
+    <button class="btn pri" type="button" data-scope="all" style="align-self:flex-start">Весь объём работ →</button>
+  </div>
+</div>
+
+<div class="glass pad sec"><div class="sec-h"><h2>6 блоков системы: инструмент → агент → экран</h2><p>баллы диагностики: сейчас → через 12 месяцев</p></div>
+  <div class="cblk">${CBLK.map((b, i) => `<div class="card cb"><div class="cb-h"><span class="no">${String(i + 1).padStart(2, '0')}</span><h3>${b.n}</h3><span class="cb-sc"><span>Rebar ${DIAG[i][3]} → ${D12[i]}</span><span>Geotex ${DIAG[i][4]} → ${D12[i]}</span><span class="note">из ${DIAG[i][1]}</span></span></div>
+    <div class="cb-r"><span class="ck-l">Методика</span><div class="cb-t">${b.tools.map(t => `<span>${t}</span>`).join('')}</div></div>
+    <div class="cb-r"><span class="ck-l">Агенты</span><div class="cb-t">${b.ag.map(a => `<button type="button" class="cb-a" data-agent="${a}">${AG[a].n}</button>`).join('')}</div></div>
+    <div class="cb-r"><span class="ck-l">Метрика в пульте</span><b>${b.m}</b></div>
+    <div class="cb-v">${b.v.map(v => `<button class="btn ghost" type="button" data-go="${v[0]}">${v[1]} →</button>`).join('')}</div></div>`).join('')}</div>
+</div>
+
+<div class="glass pad sec"><div class="sec-h"><h2>Путь одной цифры: от цеха до основателя</h2><p>никто ничего не переносит руками</p></div>
+  ${CHAIN.map(c => `<div class="chain"><span class="ch-t">${c[0]}</span><div class="ch-s">${c[1].map((x, i) => `<div class="ch-n"><span>${i + 1}</span>${x}</div>`).join('<i class="ch-a">→</i>')}</div></div>`).join('')}
+</div>
+
+<div class="glass pad sec"><div class="sec-h"><h2>Шесть правил системы</h2></div>
+  <div class="g3">${PRIN.map((p, i) => `<div class="card sysb"><span class="no">ПРАВИЛО ${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div>
+</div>
+
+<div class="glass pad sec"><div class="sec-h"><h2>Как читать пульт</h2><p>четыре шага: где мы, как идём, куда придём, сколько стоит</p></div>
+  <div class="read4">${[['Точка A','Аудит: 20 точек потерь, CJM и EJM',[['audit','Аудит'],['cjm','CJM и EJM']]],['Переход','8 ступеней, Гант, объём работ',[['plan','План · Гант'],['system','Систематизация']]],['Точка B','Пульт основателя и директоров',[['cockpit','Бортовая панель'],['founder','Основатель']]],['Деньги','Утечки, окупаемость, предложение',[['money','Экономика']]]].map((r, i) => `<div class="card rd"><span class="no">${i + 1}</span><b>${r[0]}</b><p>${r[1]}</p><div class="cb-v">${r[2].map(v => `<button class="btn ghost" type="button" data-go="${v[0]}">${v[1]} →</button>`).join('')}</div></div>`).join('<i class="rd-a">→</i>')}</div>
+</div>`;
 
 /* ---------- MONEY ---------- */
 const SL = [
@@ -1769,6 +2188,8 @@ function go(id, push){
 }
 window.__go = go;
 const GL = [
+  ['CJM','Карта пути клиента: этапы от первого контакта до повторной покупки — что делает клиент, где спотыкается, что измеряем.'],
+  ['EJM','Карта пути сотрудника: от найма и первого месяца до роста и ухода.'],
   ['ССП','Сбалансированная система показателей: план и факт по шагам «год → месяц → неделя → день». Гант говорит, что делать, ССП — сколько.'],
   ['ЦКП','Ценный конечный продукт должности: один измеримый результат, за который человеку платят.'],
   ['Гант\\p{L}*','Диаграмма Ганта: задачи на шкале времени — кто, что и к какой неделе. Ромб — ворота ступени.'],
@@ -1851,6 +2272,7 @@ new MutationObserver(() => { clearTimeout(gT); gT = setTimeout(() => gloss(curVi
 /* guided tour */
 const TOUR = [
   ['tour','Точка А → точка B','Начинаем с пирамиды: снизу данные, посередине 34 агента, сверху решения основателей. Сравните «сейчас» и «через 12 месяцев».'],
+  ['concept','Как устроена система','Порядок по методике, 34 агента и пульт. Цикл управления и 6 блоков: инструмент → агент → экран.'],
   ['holding','Холдинг SA GROUP','Три завода, ЕБРР, Knauf. Покажите синергии: один клиент — три продукта, одна площадка в Ургенче, свой базальт.'],
   ['cockpit','Бортовая панель','Идеальная картина: весь холдинг на одном экране. Подвигайте «Что если?» и нажмите «Подготовить отчёт».'],
   ['founder','Рабочее место основателя','20 минут утром: бриф, 8 цифр, 5 решений. Утвердите одно решение — и покажите Telegram внизу.'],
@@ -1860,6 +2282,7 @@ const TOUR = [
   ['kig','Завод KIG · Thermo Plus','Базальтовая вата: от карьера до пачки. Агент связующего экономит сырьё, Vision ловит дефект плиты.'],
   ['sales','Продажи и тендеры','Ни одна заявка не теряется: ответ за 48 секунд, тендерный радар каждое утро.'],
   ['agents','AI-оргструктура','Дерево агентов: руководитель отдела и суб-агенты. Дайте агенту задачу в командном центре.'],
+  ['cjm','CJM и EJM','Путь клиента Rebar и Geotex и путь сотрудника: где спотыкаются и что меняет система.'],
   ['system','Систематизация','Главное: сначала порядок, потом AI. Лестница зрелости, 9 блоков фундамента и 30 дней старта.'],
   ['plan','План перехода · Гант','8 ступеней от Excel к автоматизации для Geotex и Rebar. Подвиньте «Неделю проекта» — видно, что готово и как растёт балл диагностики.'],
   ['standards','Стандарты','Требования ЕБРР, ISO и CE — не папка, а цифры в пульте.'],
@@ -1877,9 +2300,9 @@ $('#tpNext').addEventListener('click', () => tStep === TOUR.length - 1 ? tourEnd
 $('#tpPrev').addEventListener('click', () => tourShow(tStep - 1));
 $('#tpX').addEventListener('click', tourEnd);
 document.addEventListener('keydown', e => { if ($('#tourPanel').hidden) return; if (e.key === 'ArrowRight') $('#tpNext').click(); if (e.key === 'ArrowLeft' && tStep > 0) $('#tpPrev').click(); if (e.key === 'Escape') tourEnd(); });
-function skinLabel(){ const sa = document.documentElement.dataset.skin === 'sa'; $('#skinLbl').textContent = sa ? 'Вернуть Liquid Glass' : 'Стиль SA GROUP'; $('#skinBtn').title = sa ? 'Сейчас: фирменный стиль SA GROUP' : 'Сейчас: Liquid Glass'; }
+function skinLabel(){ const sa = document.documentElement.dataset.skin === 'sa'; $('#skinLbl').textContent = sa ? 'Стиль Liquid Glass' : 'Стиль SA GROUP'; $('#skinBtn').title = sa ? 'Сейчас: фирменный стиль SA GROUP' : 'Сейчас: Liquid Glass'; }
 skinLabel();
-$('#skinBtn').addEventListener('click', () => { const next = document.documentElement.dataset.skin === 'sa' ? 'glass' : 'sa'; document.documentElement.dataset.skin = next; try { localStorage.setItem('sa-skin', next); } catch (e) {} skinLabel(); });
+$('#skinBtn').addEventListener('click', () => { const next = document.documentElement.dataset.skin === 'sa' ? 'glass' : 'sa'; document.documentElement.dataset.skin = next; try { localStorage.setItem('sa-skin2', next); } catch (e) {} skinLabel(); });
 document.addEventListener('click', e => { const n = e.target.closest('.nav'); if (n) { go(n.dataset.v); scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'}); } const s = e.target.closest('[data-go]'); if (s) { go(s.dataset.go); scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'}); } });
 $('#askBtn').addEventListener('click', () => { go('founder'); setTimeout(() => { const q = document.querySelector('[data-q]'); if (q) { q.click(); q.scrollIntoView({block:'center'}); } }, 50); });
 window.addEventListener('hashchange', () => go(location.hash.slice(1), false));
