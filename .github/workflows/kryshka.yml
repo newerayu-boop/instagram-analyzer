@@ -1,0 +1,24 @@
+name: Kryshka
+on:
+  push:
+    paths: ['tools/kryshka/**', '.github/workflows/kryshka.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка
+        run: cd tools/kryshka && ./sobrat.sh zip
+      - name: Проверка на живой macOS
+        run: tools/kryshka/proverka.sh "$RUNNER_TEMP/kadry"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Kryshka
+          path: |
+            tools/kryshka/Kryshka.zip
+            ${{ runner.temp }}/kadry
